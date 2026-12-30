@@ -2,7 +2,7 @@
   "meta": {
     "title": "Marwen Ben Ahmed | Senior AI Engineer, RAG and Agentic AI",
     "job_title": "Senior AI Engineer",
-    "description": "Senior AI Engineer in Tunis: RAG with sources, agentic AI, Arabic/French OCR and VLM, open-source LLMs in production. 8 years of software engineering, Tech Lead."
+    "description": "Senior AI Engineer in Tunis: RAG with sources and financial agents in production, Arabic/French OCR in development. 8 years of software engineering."
   },
   "ui": {
     "skip": "Skip to content",
@@ -28,8 +28,8 @@
   },
   "hero": {
     "position": "Senior AI Engineer | Enterprise AI | RAG | Agentic AI | Arabic/French Document Intelligence",
-    "headline": "I build AI systems that read Arabic and French, cite their sources and make it to production.",
-    "intro": "Since July 2025 I have been designing, integrating and deploying generative AI systems at Wevioo, in Tunis. I bring eight years of software engineering, including a year and a half as Tech Lead."
+    "headline": "I put AI that cites its sources into production, and I am building AI that reads Arabic and French.",
+    "intro": "At Wevioo, in Tunis, I designed and developed an enterprise RAG and financial analysis agents, both in production. I bring eight years of software engineering, including a year and a half as Tech Lead."
   },
   "qa": {
     "title": "Your questions, my answers, their sources",
@@ -37,24 +37,24 @@
     "items": [
       {
         "q": "Have you taken AI to production?",
-        "a": "Yes. I deploy and run open-source models on GPU servers, and I integrate agents into existing web and mobile applications.",
-        "quote": "Deployed and operated Qwen, LLaMA and GPT-OSS on Azure GPU VMs, with vLLM and Ollama.",
-        "ref": "open-source LLM case study",
-        "href": "#modeles"
+        "a": "Yes, two systems: an enterprise RAG and financial analysis agents. I designed the architecture and wrote most of the code.",
+        "quote": "Two specialised agents, one for analysis, one for the report. Calculations are done by Python code.",
+        "ref": "Financial agents case study",
+        "href": "#finance"
       },
       {
         "q": "Can you lead a team?",
         "a": "Yes. For a year and a half I led a team of developers as Tech Lead and Scrum Master, working directly with the client.",
         "quote": "Scrum ceremonies, KPIs, steering committees, code reviews and developer mentoring.",
-        "ref": "NordNet role, December 2023 to July 2025",
-        "href": "#nordnet"
+        "ref": "Tech Lead role, December 2023 to July 2025",
+        "href": "#tech-lead"
       },
       {
         "q": "What can you do around the models?",
         "a": "The whole application around them: interface, API, authentication, deployment. It has been my job since 2018.",
         "quote": "Rebuilt a Symfony 1.4 application on Angular 19 and Symfony 7.3.",
-        "ref": "NordNet role, December 2023 to July 2025",
-        "href": "#nordnet"
+        "ref": "Tech Lead role, December 2023 to July 2025",
+        "href": "#tech-lead"
       },
       {
         "q": "Are your AI skills certified?",
@@ -67,7 +67,7 @@
   },
   "projects": {
     "title": "Four enterprise AI case studies",
-    "intro": "Projects delivered at Wevioo for large organisations. Descriptions are anonymised and examples are synthetic."
+    "intro": "Two projects in production, one in development and one proof of concept, at Wevioo. Descriptions are anonymised and examples are synthetic."
   },
   "path": {
     "title": "Experience",
@@ -87,11 +87,11 @@
         ]
       },
       {
-        "id": "nordnet",
+        "id": "tech-lead",
         "date": "December 2023 to July 2025",
         "role": "Tech Lead and Scrum Master",
-        "org": "NordNet, at Wevioo",
-        "text": "Led a team of developers through a full application rebuild and an API modernisation.",
+        "org": "Wevioo, client engagement",
+        "text": "Led a team of 2 to 4 through a full application rebuild and an API modernisation.",
         "points": [
           "Rebuilt a Symfony 1.4 application on Angular 19 and Symfony 7.3",
           "Moved an API from Symfony 5.2 to Symfony 6.3, with JWT authentication",
@@ -106,31 +106,31 @@
       {
         "date": "Dec 2021 to Dec 2023",
         "role": "Mid-level then Senior Developer, Angular and Symfony",
-        "org": "NordNet, at Wevioo",
+        "org": "Wevioo, client engagement",
         "text": "Technical architecture, REST APIs with API Platform, performance monitoring with Kibana, Elasticsearch and Zipkin."
       },
       {
         "date": "Oct 2019 to Dec 2021",
         "role": "Web Developer, Symfony",
-        "org": "MaNewCo, at Fondative",
+        "org": "Fondative, Tunis",
         "text": "Migration from Symfony 3.4 to 4.3, Stripe online payments, Docapost electronic signature."
       },
       {
         "date": "Aug to Oct 2019",
         "role": "Full-stack Developer, React.js and Nest.js",
-        "org": "FoodMeUp, at Fondative",
+        "org": "Fondative, Tunis",
         "text": "Multilingual support for the application and production support."
       },
       {
         "date": "Dec 2018 to Aug 2019",
         "role": "Full-stack Developer, Angular and Symfony",
-        "org": "Coopérons, at Fondative",
+        "org": "Fondative, Tunis",
         "text": "State management with NgRx and a redesign of every interface, for desktop and mobile."
       },
       {
         "date": "Aug to Dec 2018",
         "role": "Full-stack Developer, Angular, NativeScript and Node.js",
-        "org": "GREXY, at Fondative",
+        "org": "Fondative, Tunis",
         "text": "WebRTC audio and video calls in a mobile app, real-time notifications with Socket.IO."
       },
       {
@@ -152,22 +152,22 @@
       {
         "use": "AI frameworks",
         "list": "Azure OpenAI (GPT-4o), LangChain, LangGraph, LangFlow, PyTorch, Hugging Face, n8n",
-        "how": "LangFlow for multi-agent platforms, n8n to automate business processes."
+        "how": "LangFlow for the financial agents and multi-agent platforms, n8n to automate business processes."
       },
       {
         "use": "Model serving",
         "list": "vLLM, Ollama, FastAPI",
-        "how": "Run Qwen, LLaMA and GPT-OSS, then integrate AI into web and mobile applications."
+        "how": "FastAPI to integrate AI into applications. vLLM and Ollama to serve Qwen, LLaMA and GPT-OSS, as a proof of concept."
       },
       {
         "use": "Infrastructure",
-        "list": "Docker, Kubernetes, Azure, GPU deployment",
+        "list": "Docker, Azure, GPU deployment, Kubernetes (training)",
         "how": "Productionise in the cloud or on-premise, with CI/CD."
       },
       {
         "use": "Observability",
-        "list": "Langfuse, Kibana, Elasticsearch, Zipkin",
-        "how": "Performance monitoring and distributed tracing of NordNet applications with Kibana, Elasticsearch and Zipkin."
+        "list": "Kibana, Elasticsearch, Zipkin, Langfuse (in testing)",
+        "how": "Performance monitoring and distributed tracing of web applications with Kibana, Elasticsearch and Zipkin."
       },
       {
         "use": "Enterprise engineering",
@@ -176,7 +176,7 @@
       },
       {
         "use": "Web and data",
-        "list": "PHP, TypeScript, Node.js, NativeScript, MySQL, MongoDB, Redis, Firebase",
+        "list": "PHP, TypeScript, Node.js, NativeScript, MySQL, MongoDB, Redis, Firebase, Qdrant",
         "how": "Build the complete application around the model, on web and mobile."
       }
     ]
@@ -221,9 +221,9 @@
     "items": [
       {
         "role": "Senior AI Engineer",
-        "text": "To take a generative AI project from prototype to production: document retrieval, agents, document reading, model deployment.",
+        "text": "To design a generative AI system and take it to production.",
         "proofs": [
-          "RAG pipelines, financial agents, Arabic-French OCR and open-source models on GPUs",
+          "Enterprise RAG and financial agents designed, developed and in production",
           "AWS Certified Machine Learning Engineer – Associate"
         ],
         "link": "See the case studies",
@@ -253,10 +253,10 @@
         "role": "Full-stack Tech Lead, Angular and Symfony",
         "text": "To modernise an ageing application and guide the team rebuilding it.",
         "proofs": [
-          "Rebuild from Symfony 1.4 to Angular 19 and Symfony 7.3 for NordNet",
+          "Rebuild from Symfony 1.4 to Angular 19 and Symfony 7.3",
           "A year and a half as Tech Lead and Scrum Master, PSM I certified"
         ],
-        "link": "See the NordNet modernisation",
+        "link": "See the modernisation",
         "href": "#leadership"
       }
     ]
@@ -284,16 +284,16 @@
     },
     {
       "k": "Tech Lead and Scrum Master",
-      "v": "Led a team of developers for NordNet"
+      "v": "Team of 2 to 4, rebuild of a legacy application"
     },
     {
-      "k": "All the way to production",
-      "v": "LLMs on Azure GPUs, FastAPI, Docker, CI/CD"
+      "k": "Two AI systems in production",
+      "v": "RAG and financial agents, in a team of 2 to 3"
     }
   ],
   "lead": {
     "title": "Leading a modernisation, not just coding it",
-    "intro": "For NordNet, I led the team replacing a legacy application and modernising an API, from December 2023 to July 2025.",
+    "intro": "For a Wevioo client, I led a team of 2 to 4 people replacing a legacy application and modernising an API, from December 2023 to July 2025.",
     "before": "Before",
     "after": "After",
     "before_stack": "Symfony 1.4",
@@ -308,7 +308,7 @@
         "v": "API and business logic"
       }
     ],
-    "around": "On the same engagement: single sign-on with Keycloak, and Kong as the API gateway for public and private endpoints.",
+    "around": "The old and new applications ran side by side during the migration. On the same engagement: single sign-on with Keycloak, and Kong as the API gateway.",
     "items": [
       {
         "k": "Team",
@@ -361,16 +361,13 @@
     "arch_note": "Simplified, anonymised view.",
     "decisions": "Engineering decisions",
     "safety": "Security and reliability",
-    "evaluation": "Evaluation method",
+    "evaluation": "What is evaluated",
     "results": "Measured results",
     "demo": "Demonstration or screenshots",
     "next": "The other case studies",
-    "cta": "Working on something similar?"
-  },
-  "cv": {
-    "profile": "Profile",
-    "cases": "AI projects",
-    "xp": "Experience",
-    "skills": "Skills"
+    "cta": "Working on something similar?",
+    "state_k": "Status",
+    "team_k": "Team",
+    "team_v": "2 to 3 people"
   }
 }

@@ -4,9 +4,9 @@
     "slug": "enterprise-rag-knowledge",
     "title": "Enterprise RAG and knowledge intelligence",
     "short": "Enterprise RAG",
-    "description": "Case study: RAG pipelines that tie every generated answer to its original documents. Architecture, data flow and engineering decisions.",
+    "description": "Case study: a RAG in production with Qdrant, section-based splitting, metadata filters and answers tied to their sources.",
     "lead": "Generated answers people can check, because each one points back to its original documents.",
-    "card": "In a business, a generated answer is only worth something if you know where it came from. I set up RAG pipelines that keep the trail.",
+    "card": "In a business, a generated answer is only worth something if you know where it came from. I designed and developed RAG pipelines that keep the trail.",
     "problem": "In a large organisation, the answer often exists already, but it is scattered across documents. A language model alone can answer confidently and be wrong. Without a source, nobody can rely on that answer to make a decision.",
     "challenges": [
       "Finding the right passage, not just the right document",
@@ -14,7 +14,8 @@
       "Preserving the origin of each fact all the way to the user’s screen"
     ],
     "role": [
-      "Set up the RAG pipelines",
+      "Designed the architecture",
+      "Wrote most of the code",
       "Made answers traceable to their source documents",
       "Integrated chatbots into existing web and mobile applications"
     ],
@@ -26,13 +27,13 @@
       },
       {
         "step": "Passages",
-        "does": "The text is split into passages. Each one keeps its page reference.",
+        "does": "The text is split by headings and sections. Each passage keeps its page reference.",
         "sample": "passage: \"Notice period: three months.\"\norigin: service contract, page 4"
       },
       {
         "step": "Retrieval",
-        "does": "The user’s question is used to find the closest passages.",
-        "sample": "question: \"What is the notice period?\"\nfound: service contract, page 4"
+        "does": "Qdrant finds the passages closest to the question, narrowed by metadata filters.",
+        "sample": "question: \"What is the notice period?\"\nfilter: type = contract\nfound: service contract, page 4"
       },
       {
         "step": "Answer",
@@ -69,6 +70,13 @@
         ]
       },
       {
+        "name": "Vector database",
+        "parts": [
+          "Qdrant",
+          "Metadata filters"
+        ]
+      },
+      {
         "name": "Sources",
         "parts": [
           "The organisation’s documents"
@@ -81,6 +89,14 @@
         "why": "The reference travels with the passage from input to answer. Recovering it afterwards would be far less reliable."
       },
       {
+        "what": "Split by headings and sections",
+        "why": "A section keeps its full meaning. Fixed-size splitting can cut a rule in half."
+      },
+      {
+        "what": "Filter on metadata",
+        "why": "Vector search finds similar text, not necessarily the right kind of document. The filter reduces that risk."
+      },
+      {
         "what": "Bring AI into existing tools",
         "why": "Users ask their question in the application they already know."
       }
@@ -89,17 +105,131 @@
       "Every answer can be checked against its original document",
       "Can be deployed in the cloud or on-premise, depending on the organisation’s constraints"
     ],
-    "evaluation": [],
+    "evaluation": [
+      "Question-and-answer set to check answer quality"
+    ],
     "results": [],
     "demo": [],
     "tech": [
       "RAG",
       "LLM",
+      "Qdrant",
       "FastAPI",
       "Docker",
       "CI/CD"
     ],
-    "cv": "RAG pipelines with answers traceable to their source documents"
+    "state": "In production"
+  },
+  {
+    "id": "finance",
+    "slug": "agents-financial-analysis",
+    "title": "Agentic AI for financial analysis",
+    "short": "Financial agents",
+    "description": "Case study: two AI agents in production, one for financial analysis, one for the report, with calculations done by Python code.",
+    "lead": "Two specialised agents: one analyses, the other writes the report. Calculations stay in Python code.",
+    "card": "I designed and developed two agents, one for analysis, one for the report. Calculations are done by Python code, not by the model.",
+    "problem": "Analysing a financial position means reading tables of figures, but also the documents that explain them. Connecting the two takes time, and the result has to come in a form the business team can reuse.",
+    "challenges": [
+      "Combining structured and unstructured data in one analysis",
+      "Getting exact figures, when an LLM can get a calculation wrong",
+      "Producing a business deliverable, not just a conversation"
+    ],
+    "role": [
+      "Designed the architecture",
+      "Wrote most of the code",
+      "Split the work between the analysis agent and the report agent"
+    ],
+    "flow": [
+      {
+        "step": "Data",
+        "does": "The system receives tables and written documents.",
+        "sample": "table: sales by quarter\ntext: management commentary"
+      },
+      {
+        "step": "Calculation",
+        "does": "Python code computes the indicators. The LLM is not involved.",
+        "sample": "Q1: 100, Q2: 120\nchange: +20%"
+      },
+      {
+        "step": "Analysis agent",
+        "does": "It compares the indicators, spots anomalies and links them to the text.",
+        "sample": "increase in Q2: +20%\nexplanation: new contract"
+      },
+      {
+        "step": "Report agent",
+        "does": "It consolidates the analysis and writes the summary.",
+        "sample": "\"Sales grew 20% in Q2,\nas a new contract started.\""
+      },
+      {
+        "step": "Deliverable",
+        "does": "The business team receives a usable summary or report.",
+        "sample": "report: quarterly analysis\nsections: figures, explanations"
+      }
+    ],
+    "layers": [
+      {
+        "name": "Data",
+        "parts": [
+          "Structured",
+          "Unstructured"
+        ]
+      },
+      {
+        "name": "Calculations",
+        "parts": [
+          "Python code"
+        ]
+      },
+      {
+        "name": "Analysis agent",
+        "parts": [
+          "LangFlow",
+          "Comparison",
+          "Anomalies"
+        ]
+      },
+      {
+        "name": "Report agent",
+        "parts": [
+          "LangFlow",
+          "Consolidation",
+          "Writing"
+        ]
+      },
+      {
+        "name": "Deliverables",
+        "parts": [
+          "Summaries",
+          "Reports"
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "what": "Separate the analysis from the report",
+        "why": "With two agents, I found that results are easier to check and debugging is simpler. Each agent can also change on its own."
+      },
+      {
+        "what": "Leave the calculations to code",
+        "why": "A Python calculation always gives the same result and can be tested. The LLM keeps the interpretation and the writing."
+      }
+    ],
+    "safety": [
+      "No financial calculation left to the LLM",
+      "Data format checks",
+      "Source shown with the results",
+      "Analysis and report can be checked separately"
+    ],
+    "evaluation": [],
+    "results": [],
+    "demo": [],
+    "tech": [
+      "AI agents",
+      "LLM",
+      "LangFlow",
+      "Python"
+    ],
+    "state": "In production"
   },
   {
     "id": "ocr",
@@ -108,7 +238,7 @@
     "short": "Arabic/French documents",
     "description": "Case study: structured extraction with OCR and VLM from Arabic and French documents, whether printed, handwritten or technical.",
     "lead": "Turning scans, handwriting and technical diagrams, in Arabic and French, into structured information.",
-    "card": "Scans, print, handwriting, technical diagrams. I develop bilingual OCR and VLM solutions that turn them into structured information.",
+    "card": "Scans, print, handwriting, technical diagrams. I contribute to a bilingual OCR and VLM solution that turns them into structured information.",
     "problem": "Some useful information stays locked in scanned paper. Until it is structured, it cannot be searched, checked or used by software. Typing it in again by hand is slow and error-prone.",
     "challenges": [
       "Two languages and two reading directions, sometimes on the same page",
@@ -117,9 +247,9 @@
       "Knowing when the model is unsure"
     ],
     "role": [
-      "Developed the bilingual VLM and OCR solutions",
-      "Structured extraction from scanned, printed and handwritten documents and technical diagrams",
-      "Put confidence and consistency checks in place"
+      "Contribute to the development of the bilingual VLM and OCR solution",
+      "Structured extraction from scans, print, handwriting and technical diagrams",
+      "Confidence and consistency checks"
     ],
     "flow": [
       {
@@ -129,7 +259,7 @@
       },
       {
         "step": "Reading",
-        "does": "OCR and the vision-language model read the content in both languages.",
+        "does": "An OCR engine and vision-language models read the content in both languages.",
         "sample": "N° de contrat : 2048\nرقم العقد: 2048"
       },
       {
@@ -139,8 +269,8 @@
       },
       {
         "step": "Checks",
-        "does": "Each field gets a confidence level and goes through consistency tests.",
-        "sample": "contract_number: high confidence\nsignature_date: low confidence, to review"
+        "does": "Two readings are compared, then business rules check consistency.",
+        "sample": "contract_number: readings match\nsignature_date: readings differ, to review"
       },
       {
         "step": "Use",
@@ -161,16 +291,16 @@
       {
         "name": "Reading",
         "parts": [
-          "OCR",
-          "VLM",
-          "Arabic and French"
+          "OCR engine",
+          "Qwen-VL",
+          "GPT-4o"
         ]
       },
       {
         "name": "Checks",
         "parts": [
-          "Confidence",
-          "Consistency"
+          "Agreement between two readings",
+          "Business rules"
         ]
       },
       {
@@ -186,175 +316,70 @@
         "why": "OCR reads characters. A vision-language model also takes layout and diagrams into account."
       },
       {
-        "what": "Check before passing on",
-        "why": "A flagged error can be fixed. A silent one spreads into the systems that follow."
+        "what": "Compare two readings",
+        "why": "A model can be confidently wrong. A disagreement between two readings flags the field to review."
       }
     ],
     "safety": [
-      "Confidence checks on extracted information",
-      "Consistency checks before use"
+      "Confidence based on agreement between two readings",
+      "Business rules to check consistency"
     ],
     "evaluation": [],
     "results": [],
     "demo": [],
     "tech": [
-      "VLM",
+      "Qwen-VL",
+      "GPT-4o",
       "OCR",
       "Structured extraction"
     ],
-    "cv": "Arabic/French VLM and OCR solutions for structured extraction from scans, print, handwriting and technical diagrams"
-  },
-  {
-    "id": "finance",
-    "slug": "agents-financial-analysis",
-    "title": "Agentic AI for financial analysis",
-    "short": "Financial agents",
-    "description": "Case study: AI agents that combine structured and unstructured data to produce financial summaries and reports.",
-    "lead": "Agents that connect figures with written documents, then produce summaries and reports people can use.",
-    "card": "Financial analysis means reading tables alongside text. I develop agents that combine both and produce deliverables for business teams.",
-    "problem": "Analysing a financial position means reading tables of figures, but also the documents that explain them. Connecting the two takes time, and the result has to come in a form the business team can reuse.",
-    "challenges": [
-      "Combining structured and unstructured data in one analysis",
-      "Splitting the work into steps without losing context",
-      "Producing a business deliverable, not just a conversation"
-    ],
-    "role": [
-      "Developed the financial analysis agents",
-      "Combined structured and unstructured data",
-      "Produced summaries, reports and business deliverables"
-    ],
-    "flow": [
-      {
-        "step": "Data",
-        "does": "The agent receives tables and written documents.",
-        "sample": "table: sales by quarter\ntext: management commentary"
-      },
-      {
-        "step": "Reading",
-        "does": "Figures and text are read separately, each with a suitable method.",
-        "sample": "Q1: 100, Q2: 120\n\"A new contract starts in Q2.\""
-      },
-      {
-        "step": "Matching",
-        "does": "The agent links changes to the explanations found in the text.",
-        "sample": "increase in Q2: +20%\nexplanation: new contract"
-      },
-      {
-        "step": "Summary",
-        "does": "The analysis is written in the format the business team expects.",
-        "sample": "\"Sales grew 20% in Q2,\nas a new contract started.\""
-      },
-      {
-        "step": "Deliverable",
-        "does": "The summary becomes a report or another usable document.",
-        "sample": "report: quarterly analysis\nsections: figures, explanations"
-      }
-    ],
-    "layers": [
-      {
-        "name": "Deliverables",
-        "parts": [
-          "Summaries",
-          "Reports"
-        ]
-      },
-      {
-        "name": "Agents",
-        "parts": [
-          "Analysis",
-          "Matching",
-          "Writing"
-        ]
-      },
-      {
-        "name": "Data",
-        "parts": [
-          "Structured",
-          "Unstructured"
-        ]
-      }
-    ],
-    "decisions": [
-      {
-        "what": "Handle figures and text in the same analysis",
-        "why": "A figure without an explanation is not enough to decide on, and neither is an explanation without a figure."
-      },
-      {
-        "what": "Aim for the final deliverable",
-        "why": "The business team receives a summary or a report, not an answer to copy out."
-      }
-    ],
-    "safety": [],
-    "evaluation": [],
-    "results": [],
-    "demo": [],
-    "tech": [
-      "AI agents",
-      "LLM",
-      "Structured and unstructured data"
-    ],
-    "cv": "Financial analysis agents combining structured and unstructured data"
+    "state": "In development"
   },
   {
     "id": "modeles",
     "slug": "open-source-llm-infrastructure",
-    "title": "Open-source LLM production infrastructure",
+    "title": "Open-source LLMs on GPU",
     "short": "Open-source LLMs",
-    "description": "Case study: deploying and running Qwen, LLaMA and GPT-OSS on Azure GPU VMs with vLLM and Ollama, exposed through FastAPI.",
-    "lead": "Deploying and running Qwen, LLaMA and GPT-OSS on GPU VMs, then making them usable by real applications.",
-    "card": "I deploy and run Qwen, LLaMA and GPT-OSS on Azure GPU VMs with vLLM and Ollama, then productionise agents with FastAPI, Docker and CI/CD.",
-    "problem": "An AI demo convinces people quickly. Putting it behind a production application takes more: hosting the model, exposing it cleanly and being able to update it. The organisation may also want to choose where the model runs.",
+    "description": "Case study: a proof of concept serving Qwen, LLaMA and GPT-OSS on Azure GPU VMs with vLLM and Ollama.",
+    "lead": "A proof of concept serving Qwen, LLaMA and GPT-OSS on GPU virtual machines, with vLLM and Ollama.",
+    "card": "A proof of concept serving Qwen, LLaMA and GPT-OSS on Azure GPU VMs, with vLLM and Ollama. I contributed to the deployment and testing.",
+    "problem": "Using a vendor’s API is simple, but data leaves the organisation and the model can change without notice. Hosting an open-source model gives that control back, provided you know how to run it. This proof of concept is there to find out.",
     "challenges": [
       "Fitting demanding models onto the available GPUs",
-      "Serving several model families",
-      "Connecting AI to web and mobile applications that already exist",
-      "Deploying both in the cloud and on-premise"
+      "Serving several model families"
     ],
     "role": [
-      "Deployed and ran open-source models on Azure GPU VMs",
-      "Integrated chatbots and agents into existing applications",
-      "Productionised with FastAPI, Docker and CI/CD"
+      "Contributed to deploying the models on Azure GPU VMs",
+      "Chose vLLM and Ollama",
+      "Performance measurements during internal tests"
     ],
     "flow": [
       {
-        "step": "Application",
-        "does": "A web or mobile application sends a request.",
+        "step": "Request",
+        "does": "A program sends a request to the model.",
         "sample": "request: \"Summarise this document.\""
       },
       {
         "step": "API",
-        "does": "FastAPI receives the request, validates it and passes it on.",
-        "sample": "input: valid\nservice: summary"
+        "does": "vLLM or Ollama receives the request through its API.",
+        "sample": "server: vLLM\nrequested model: Qwen"
       },
       {
-        "step": "Model server",
-        "does": "vLLM or Ollama runs the chosen model.",
-        "sample": "model: Qwen\nserver: vLLM"
-      },
-      {
-        "step": "GPU",
-        "does": "The computation runs on a GPU VM.",
+        "step": "Model",
+        "does": "The chosen model is loaded into GPU memory.",
         "sample": "machine: Azure GPU VM"
       },
       {
         "step": "Response",
-        "does": "The result returns to the application through the same API.",
+        "does": "The generated text returns to the program.",
         "sample": "summary: \"The document presents…\""
       }
     ],
     "layers": [
       {
-        "name": "Applications",
+        "name": "Access",
         "parts": [
-          "Web",
-          "Mobile"
-        ]
-      },
-      {
-        "name": "API",
-        "parts": [
-          "FastAPI",
-          "Chatbots and agents"
+          "Model server API"
         ]
       },
       {
@@ -375,31 +400,26 @@
       {
         "name": "Infrastructure",
         "parts": [
-          "Azure GPU VMs",
-          "Docker",
-          "CI/CD"
+          "Azure GPU VMs"
         ]
       }
     ],
     "decisions": [
       {
-        "what": "Run open-source models",
+        "what": "Test open-source models",
         "why": "The organisation keeps control over the model and where it runs."
       },
       {
-        "what": "Put an API between the application and the model",
-        "why": "The model can change without rewriting the application."
-      },
-      {
-        "what": "Ship AI like software",
-        "why": "Docker and CI/CD make deployments repeatable, in the cloud or on-premise."
+        "what": "Go through an API",
+        "why": "A program can switch models without being rewritten."
       }
     ],
-    "safety": [
-      "Repeatable deployments with Docker and CI/CD",
-      "Cloud and on-premise environments"
+    "safety": [],
+    "evaluation": [
+      "Response time",
+      "Tokens per second",
+      "Concurrent requests"
     ],
-    "evaluation": [],
     "results": [],
     "demo": [],
     "tech": [
@@ -408,11 +428,8 @@
       "Qwen",
       "LLaMA",
       "GPT-OSS",
-      "Azure",
-      "FastAPI",
-      "Docker",
-      "CI/CD"
+      "Azure"
     ],
-    "cv": "Deployed and ran Qwen, LLaMA and GPT-OSS on Azure GPU VMs with vLLM and Ollama, integrated through FastAPI, Docker and CI/CD"
+    "state": "Proof of concept, internal tests"
   }
 ]

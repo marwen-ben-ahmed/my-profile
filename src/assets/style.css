@@ -274,3 +274,6 @@ body { font-family: "Schibsted Grotesk", "Noto Sans Arabic", system-ui, sans-ser
 .hero .actions.links { margin-top: .5rem; }
 @media (max-width: 39.99rem) { .top .cv-link { display: none; } }
 @media (max-width: 22rem) { .trace-doc { padding-inline: .9rem; } .trace mark { padding-inline: .1em; } }
+
+.state { font-weight: 640; font-size: 1rem; margin-top: -.6rem; }
+@media (min-width: 60rem) { .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -2,7 +2,7 @@
   "meta": {
     "title": "Marwen Ben Ahmed | Senior AI Engineer, RAG et IA agentique",
     "job_title": "Senior AI Engineer",
-    "description": "Senior AI Engineer à Tunis : RAG avec sources, IA agentique, OCR et VLM arabe-français, LLM open source en production. 8 ans d’ingénierie logicielle, Tech Lead."
+    "description": "Senior AI Engineer à Tunis : RAG avec sources et agents financiers en production, OCR arabe-français en développement. 8 ans d’ingénierie logicielle."
   },
   "ui": {
     "skip": "Aller au contenu",
@@ -17,7 +17,7 @@
     "explore": "Voir les projets d’IA",
     "contact": "Me contacter",
     "read": "Lire l’étude de cas",
-    "draft": "Rubrique vide : masquée sur le site public"
+    "draft": "Rubrique vide : masquée sur le site public"
   },
   "nav": {
     "projects": "Études de cas",
@@ -28,8 +28,8 @@
   },
   "hero": {
     "position": "Senior AI Engineer | IA d’entreprise | RAG | IA agentique | Intelligence documentaire arabe-français",
-    "headline": "Je construis des systèmes d’IA qui lisent l’arabe et le français, citent leurs sources et vont jusqu’en production.",
-    "intro": "Depuis juillet 2025, je conçois, j’intègre et je déploie des systèmes d’IA générative chez Wevioo, à Tunis. J’y apporte huit ans d’ingénierie logicielle, dont un an et demi comme Tech Lead."
+    "headline": "Je mets en production des IA qui citent leurs sources, et j’en développe qui lisent l’arabe et le français.",
+    "intro": "Chez Wevioo, à Tunis, j’ai conçu et développé un RAG d’entreprise et des agents d’analyse financière, tous deux en production. J’y apporte huit ans d’ingénierie logicielle, dont un an et demi comme Tech Lead."
   },
   "qa": {
     "title": "Vos questions, mes réponses, leurs sources",
@@ -37,24 +37,24 @@
     "items": [
       {
         "q": "Avez-vous déjà mis de l’IA en production ?",
-        "a": "Oui. Je déploie et j’exploite des modèles open source sur des serveurs GPU, et j’intègre des agents dans des applications web et mobiles existantes.",
-        "quote": "Déploiement et exploitation de Qwen, LLaMA et GPT-OSS sur des VM GPU Azure, avec vLLM et Ollama.",
-        "ref": "étude de cas LLM open source",
-        "href": "#modeles"
+        "a": "Oui, deux systèmes : un RAG d’entreprise et des agents d’analyse financière. J’en ai conçu l’architecture et développé l’essentiel du code.",
+        "quote": "Deux agents spécialisés, l’un pour l’analyse, l’autre pour le rapport. Les calculs sont faits par du code Python.",
+        "ref": "étude de cas Agents financiers",
+        "href": "#finance"
       },
       {
         "q": "Savez-vous diriger une équipe ?",
         "a": "Oui. Pendant un an et demi, j’ai piloté une équipe de développeurs comme Tech Lead et Scrum Master, en lien direct avec le client.",
         "quote": "Cérémonies Scrum, indicateurs, comités de pilotage, revues de code et accompagnement des développeurs.",
-        "ref": "poste NordNet, décembre 2023 à juillet 2025",
-        "href": "#nordnet"
+        "ref": "poste Tech Lead, décembre 2023 à juillet 2025",
+        "href": "#tech-lead"
       },
       {
         "q": "Que savez-vous faire autour des modèles ?",
         "a": "Toute l’application autour : interface, API, authentification, déploiement. C’est mon métier depuis 2018.",
         "quote": "Refonte d’une application Symfony 1.4 vers Angular 19 et Symfony 7.3.",
-        "ref": "poste NordNet, décembre 2023 à juillet 2025",
-        "href": "#nordnet"
+        "ref": "poste Tech Lead, décembre 2023 à juillet 2025",
+        "href": "#tech-lead"
       },
       {
         "q": "Vos compétences en IA sont-elles certifiées ?",
@@ -67,7 +67,7 @@
   },
   "projects": {
     "title": "Quatre études de cas en IA d’entreprise",
-    "intro": "Des projets menés chez Wevioo pour de grands comptes. Les descriptions sont anonymisées et les exemples, synthétiques."
+    "intro": "Deux projets en production, un en développement et un POC, chez Wevioo. Les descriptions sont anonymisées et les exemples, synthétiques."
   },
   "path": {
     "title": "Parcours",
@@ -83,15 +83,15 @@
           "Automatisation de processus avec n8n et LangFlow",
           "Gateway Envoy avec proxy HTTPS, interception TLS sélective et routage dynamique",
           "Web scraping, CTI et analyse fondée sur MITRE ATT&CK",
-          "Contribution aux réponses techniques aux appels d’offres IA : faisabilité, architecture, charge et chiffrage"
+          "Contribution technique aux appels d’offres IA : faisabilité, architecture, charge, chiffrage"
         ]
       },
       {
-        "id": "nordnet",
+        "id": "tech-lead",
         "date": "Décembre 2023 à juillet 2025",
         "role": "Tech Lead et Scrum Master",
-        "org": "NordNet, chez Wevioo",
-        "text": "Pilotage d’une équipe de développeurs sur la refonte complète d’une application et la modernisation d’une API.",
+        "org": "Wevioo, mission client",
+        "text": "Équipe de 2 à 4 personnes pilotée : refonte d’une application et modernisation d’une API.",
         "points": [
           "Refonte d’une application Symfony 1.4 vers Angular 19 et Symfony 7.3",
           "Passage d’une API de Symfony 5.2 à Symfony 6.3, avec authentification JWT",
@@ -106,31 +106,31 @@
       {
         "date": "Déc. 2021 à déc. 2023",
         "role": "Développeur confirmé puis senior, Angular et Symfony",
-        "org": "NordNet, chez Wevioo",
+        "org": "Wevioo, mission client",
         "text": "Architecture technique, API REST avec API Platform, suivi des performances avec Kibana, Elasticsearch et Zipkin."
       },
       {
         "date": "Oct. 2019 à déc. 2021",
         "role": "Développeur web confirmé, Symfony",
-        "org": "MaNewCo, chez Fondative",
+        "org": "Fondative, Tunis",
         "text": "Migration de Symfony 3.4 vers 4.3, paiement en ligne Stripe, signature électronique Docapost."
       },
       {
         "date": "Août à oct. 2019",
         "role": "Développeur fullstack, React.js et Nest.js",
-        "org": "FoodMeUp, chez Fondative",
+        "org": "Fondative, Tunis",
         "text": "Traduction multilingue de l’application et interventions en production."
       },
       {
         "date": "Déc. 2018 à août 2019",
         "role": "Développeur fullstack, Angular et Symfony",
-        "org": "Coopérons, chez Fondative",
+        "org": "Fondative, Tunis",
         "text": "Gestion d’état avec NgRx et refonte de toutes les interfaces, sur ordinateur et mobile."
       },
       {
         "date": "Août à déc. 2018",
         "role": "Développeur fullstack, Angular, NativeScript et Node.js",
-        "org": "GREXY, chez Fondative",
+        "org": "Fondative, Tunis",
         "text": "Appels audio et vidéo WebRTC dans une application mobile, notifications en temps réel avec Socket.IO."
       },
       {
@@ -152,22 +152,22 @@
       {
         "use": "Frameworks IA",
         "list": "Azure OpenAI (GPT-4o), LangChain, LangGraph, LangFlow, PyTorch, Hugging Face, n8n",
-        "how": "LangFlow pour les plateformes multi-agents, n8n pour automatiser les processus métier."
+        "how": "LangFlow pour les agents financiers et les plateformes multi-agents, n8n pour automatiser les processus métier."
       },
       {
         "use": "Service des modèles",
         "list": "vLLM, Ollama, FastAPI",
-        "how": "Exploiter Qwen, LLaMA et GPT-OSS, puis intégrer l’IA à des applications web et mobiles."
+        "how": "FastAPI pour intégrer l’IA aux applications. vLLM et Ollama pour servir Qwen, LLaMA et GPT-OSS, en POC."
       },
       {
         "use": "Infrastructure",
-        "list": "Docker, Kubernetes, Azure, déploiement sur GPU",
+        "list": "Docker, Azure, déploiement sur GPU, Kubernetes (formation)",
         "how": "Industrialiser dans le cloud ou sur site, avec CI/CD."
       },
       {
         "use": "Observabilité",
-        "list": "Langfuse, Kibana, Elasticsearch, Zipkin",
-        "how": "Suivi des performances et traçage distribué des applications NordNet avec Kibana, Elasticsearch et Zipkin."
+        "list": "Kibana, Elasticsearch, Zipkin, Langfuse (en test)",
+        "how": "Suivi des performances et traçage distribué d’applications web avec Kibana, Elasticsearch et Zipkin."
       },
       {
         "use": "Ingénierie d’entreprise",
@@ -176,7 +176,7 @@
       },
       {
         "use": "Web et données",
-        "list": "PHP, TypeScript, Node.js, NativeScript, MySQL, MongoDB, Redis, Firebase",
+        "list": "PHP, TypeScript, Node.js, NativeScript, MySQL, MongoDB, Redis, Firebase, Qdrant",
         "how": "Construire l’application complète autour du modèle, sur le web et sur mobile."
       }
     ]
@@ -221,9 +221,9 @@
     "items": [
       {
         "role": "Senior AI Engineer",
-        "text": "Pour amener un projet d’IA générative du prototype à la production : recherche documentaire, agents, lecture de documents, déploiement des modèles.",
+        "text": "Pour concevoir un système d’IA générative et l’amener jusqu’en production.",
         "proofs": [
-          "Pipelines RAG, agents financiers, OCR arabe-français et modèles open source sur GPU",
+          "RAG d’entreprise et agents financiers conçus, développés et en production",
           "Certification AWS Machine Learning Engineer – Associate"
         ],
         "link": "Voir les études de cas",
@@ -253,10 +253,10 @@
         "role": "Tech Lead full-stack Angular et Symfony",
         "text": "Pour moderniser une application ancienne et guider l’équipe qui la reconstruit.",
         "proofs": [
-          "Refonte Symfony 1.4 vers Angular 19 et Symfony 7.3 pour NordNet",
+          "Refonte Symfony 1.4 vers Angular 19 et Symfony 7.3",
           "Un an et demi comme Tech Lead et Scrum Master, certifié PSM I"
         ],
-        "link": "Voir la modernisation NordNet",
+        "link": "Voir la modernisation",
         "href": "#leadership"
       }
     ]
@@ -284,16 +284,16 @@
     },
     {
       "k": "Tech Lead et Scrum Master",
-      "v": "Équipe de développeurs pilotée pour NordNet"
+      "v": "Équipe de 2 à 4 personnes, refonte d’une application historique"
     },
     {
-      "k": "Jusqu’à la production",
-      "v": "LLM sur GPU Azure, FastAPI, Docker, CI/CD"
+      "k": "Deux systèmes IA en production",
+      "v": "RAG et agents financiers, dans une équipe de 2 à 3 personnes"
     }
   ],
   "lead": {
     "title": "Diriger une modernisation, pas seulement la coder",
-    "intro": "Pour NordNet, j’ai piloté l’équipe chargée de remplacer une application historique et de moderniser une API, de décembre 2023 à juillet 2025.",
+    "intro": "Pour un client de Wevioo, j’ai piloté une équipe de 2 à 4 personnes chargée de remplacer une application historique et de moderniser une API, de décembre 2023 à juillet 2025.",
     "before": "Avant",
     "after": "Après",
     "before_stack": "Symfony 1.4",
@@ -308,7 +308,7 @@
         "v": "API et logique métier"
       }
     ],
-    "around": "Dans la même mission : authentification unique avec Keycloak, et Kong comme API Gateway pour les endpoints publics et privés.",
+    "around": "L’ancienne et la nouvelle application ont coexisté pendant la migration. Dans la même mission : authentification unique avec Keycloak, et Kong comme API Gateway.",
     "items": [
       {
         "k": "Équipe",
@@ -361,16 +361,13 @@
     "arch_note": "Vue simplifiée et anonymisée.",
     "decisions": "Les choix d’ingénierie",
     "safety": "Sécurité et fiabilité",
-    "evaluation": "Méthode d’évaluation",
+    "evaluation": "Ce qui est évalué",
     "results": "Résultats mesurés",
     "demo": "Démonstration ou captures",
     "next": "Les autres études de cas",
-    "cta": "Un sujet proche du vôtre ?"
-  },
-  "cv": {
-    "profile": "Profil",
-    "cases": "Projets d’IA",
-    "xp": "Expérience",
-    "skills": "Compétences"
+    "cta": "Un sujet proche du vôtre ?",
+    "state_k": "État",
+    "team_k": "Équipe",
+    "team_v": "2 à 3 personnes"
   }
 }

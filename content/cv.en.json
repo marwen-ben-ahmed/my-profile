@@ -1,0 +1,182 @@
+{
+  "title": "Senior AI Engineer",
+  "tagline": "RAG and Agentic Architecture | Generative AI in Production | Technical Leadership",
+  "h": {
+    "profile": "Profile",
+    "skills": "Technical Expertise",
+    "xp": "Professional Experience",
+    "certs": "Certifications",
+    "edu": "Education",
+    "langs": "Languages",
+    "env": "Stack"
+  },
+  "place": "Ariana, Tunis",
+  "portfolio": "https://marwen-ben-ahmed.github.io/my-profile/en/",
+  "profile": "Senior AI Engineer who designed two generative AI systems now in production: an enterprise RAG with sourced answers and an agentic financial analysis solution. That expertise rests on eight years of software engineering: API architecture, legacy modernisation, access security and team leadership. AWS Certified Machine Learning Engineer.",
+  "skills": [
+    [
+      "Generative AI",
+      "RAG, agentic AI, multi-agent systems, LLMs, VLMs, OCR, NLP"
+    ],
+    [
+      "Frameworks and models",
+      "LangFlow, LangChain, LangGraph, PyTorch, Hugging Face, Azure OpenAI (GPT-4o), Qwen, LLaMA, GPT-OSS"
+    ],
+    [
+      "Data and retrieval",
+      "Qdrant, Elasticsearch, MySQL, MongoDB, Redis"
+    ],
+    [
+      "Inference and deployment",
+      "vLLM, Ollama, FastAPI, Docker, Azure GPU, GitLab CI/CD; Kubernetes (training), Langfuse (testing)"
+    ],
+    [
+      "Security and integration",
+      "Keycloak, JWT, Kong, Envoy, n8n"
+    ],
+    [
+      "Software engineering",
+      "Python, PHP, TypeScript, Symfony 4 to 7, Angular 8 to 19, API Platform, Node.js"
+    ]
+  ],
+  "xp": [
+    {
+      "role": "Senior AI Engineer",
+      "org": "Wevioo, Tunis",
+      "date": "Since July 2025",
+      "context": "Role created to take generative AI into production for large finance, telecoms and industrial organisations. Project team of 2 to 3.",
+      "points": [
+        [
+          "Enterprise RAG, in production.",
+          "Architected and built the full pipeline: heading- and section-based chunking, Qdrant vector search, metadata filtering and traceability from every answer to its source. Quality assessed against a question-and-answer set."
+        ],
+        [
+          "Agentic financial analysis, in production.",
+          "Designed a two-agent LangFlow architecture that separates analysis from reporting. Safeguarded figures through deterministic Python calculations, format validation and displayed sources."
+        ],
+        [
+          "Arabic/French document intelligence, in development.",
+          "Co-developed a structured extraction pipeline combining OCR, Qwen-VL and GPT-4o for scans, handwriting and technical diagrams. Established confidence through dual reading and business rules."
+        ],
+        [
+          "Open-source LLM inference, proof of concept.",
+          "Deployed Qwen, LLaMA and GPT-OSS on Azure GPUs with vLLM and Ollama, as part of a team. Benchmarked latency, throughput and concurrency."
+        ],
+        [
+          "Traffic security.",
+          "Designed and implemented an Envoy gateway: selective TLS interception, dynamic routing, SNI/SAN validation and gRPC integration (ext_proc)."
+        ],
+        [
+          "Integration and automation.",
+          "Embedded chatbots and agents into existing web and mobile applications, in the cloud and on-premise. Orchestrated business processes with n8n and LangFlow."
+        ],
+        [
+          "Pre-sales and cybersecurity.",
+          "Supported AI tender responses: feasibility, target architecture, estimation and costing. Conducted cyber threat analysis based on MITRE ATT&CK."
+        ]
+      ],
+      "env": "Python, LangFlow, Qdrant, FastAPI, vLLM, Ollama, Azure, Docker, Envoy, n8n"
+    },
+    {
+      "role": "Tech Lead and Scrum Master",
+      "org": "Wevioo, client engagement",
+      "date": "Dec 2023 to Jul 2025",
+      "context": "Technical direction of a team of 2 to 4, from design to production.",
+      "points": [
+        [
+          "Modernisation.",
+          "Led the rebuild of a Symfony 1.4 application on Angular 19 and Symfony 7.3, running old and new systems side by side during the migration."
+        ],
+        [
+          "API architecture.",
+          "Upgraded an API from Symfony 5.2 to 6.3. Unified authentication with Keycloak (SSO, JWT) and centralised service exposure through Kong."
+        ],
+        [
+          "Continuous delivery.",
+          "Automated testing and deployment with GitLab CI/CD and Bamboo across four environments."
+        ],
+        [
+          "Governance.",
+          "Ran Scrum and steering committees, developed project KPIs and facilitated technical and functional decisions."
+        ],
+        [
+          "Engineering excellence.",
+          "Upheld quality through code reviews and a strict Git Flow. Mentored junior and senior developers."
+        ]
+      ],
+      "env": "Angular 19, Symfony 7.3, API Platform, Keycloak, Kong, GitLab CI/CD, Bamboo"
+    },
+    {
+      "role": "Senior Developer, Angular and Symfony",
+      "org": "Wevioo, client engagement",
+      "date": "Dec 2021 to Dec 2023",
+      "context": "",
+      "points": [
+        [
+          "Architecture.",
+          "Defined stacks and development standards, structured the backend around Domain-Driven Design and kept technical debt under control."
+        ],
+        [
+          "APIs and observability.",
+          "Designed REST APIs documented in OpenAPI. Monitored performance through distributed tracing and standardised Docker environments."
+        ]
+      ],
+      "env": "Angular, Symfony, API Platform, Docker, Kibana, Elasticsearch, Filebeat, Zipkin"
+    },
+    {
+      "role": "Full-stack Developer, then Web Developer",
+      "org": "Fondative, Tunis",
+      "date": "Aug 2018 to Dec 2021",
+      "context": "",
+      "points": [
+        [
+          "Business platform (2019 to 2021).",
+          "Migrated the entire application from Symfony 3.4 to 4.3. Integrated Stripe online payments and Docapost electronic signature."
+        ],
+        [
+          "Web applications (2018 to 2019).",
+          "Structured application state with NgRx and redesigned every interface. Internationalised a React.js and Nest.js product and resolved its critical production incidents."
+        ],
+        [
+          "Mobile application (2018).",
+          "Integrated WebRTC audio, video and text communication, real-time notifications and role-based access control."
+        ]
+      ],
+      "env": "Symfony, Angular, NgRx, React.js, Nest.js, NativeScript, Node.js, Socket.IO"
+    },
+    {
+      "role": "Final-year Project Supervisor and Full-stack Developer",
+      "org": "ITGate Training, Tunis",
+      "date": "Jan to Aug 2018",
+      "context": "",
+      "points": [
+        [
+          "Mentoring.",
+          "Supervised student projects on software architecture, code review and best practices. Co-developed a secure REST API for a client project."
+        ]
+      ],
+      "env": ""
+    }
+  ],
+  "certs": [
+    "AWS Certified Machine Learning Engineer – Associate",
+    "NVIDIA: Fundamentals of Deep Learning",
+    "Professional Scrum Master I (PSM I)",
+    "Responsible AI with GitHub Copilot",
+    "Career Essentials in Generative AI (Microsoft and LinkedIn)",
+    "OWASP Top 10 Web Application Security; CCNA: Introduction to Networks"
+  ],
+  "edu": [
+    [
+      "Génie informatique (computer engineering)",
+      "Université Arabe des Sciences, Tunis",
+      "2019 to 2022"
+    ],
+    [
+      "Licence appliquée (applied bachelor’s), computing and communications",
+      "ISITCOM, Tunis",
+      "2013 to 2016"
+    ]
+  ],
+  "langs": "Arabic: native. French: read, written and spoken. English: intermediate."
+}
