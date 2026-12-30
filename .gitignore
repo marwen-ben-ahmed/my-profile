@@ -1,0 +1,7 @@
+dist/
+__pycache__/
+.DS_Store
+# Le CV d'origine contient des données privées : ne pas le publier.
+/*.pdf
+/*.docx
+/*.doc

@@ -1,0 +1,17 @@
+{
+  "name": "Marwen Ben Ahmed",
+  "default_lang": "fr",
+  "url": "",
+  "publish_phone": false,
+  "email": "b.marouenne@yahoo.com",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/marwen-ben-ahmed-89704b158/"
+    }
+  ],
+  "same_in_both_languages": [
+    "Responsible AI with GitHub Copilot",
+    "OWASP Top 10 Web Application Security for Absolute Beginners"
+  ]
+}

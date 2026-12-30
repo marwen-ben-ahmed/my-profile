@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "title": "Marwen Ben Ahmed, Senior AI Engineer in Tunis",
+    "job_title": "Senior AI Engineer",
+    "description": "Senior AI Engineer in Tunis: RAG pipelines, AI agents, Arabic-French OCR and open-source models in production. Former Angular and Symfony Tech Lead."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "switch_lang": "Français",
+    "theme": "Switch between light and dark theme",
+    "nav": "Main navigation",
+    "write": "Email me",
+    "source": "Source:",
+    "back": "Back to the overview"
+  },
+  "nav": {
+    "roles": "Roles",
+    "projects": "Projects",
+    "path": "Experience",
+    "contact": "Contact"
+  },
+  "hero": {
+    "headline": "I build AI systems that read Arabic and French, cite their sources and make it to production.",
+    "intro": "Senior AI Engineer at Wevioo, in Tunis. Since July 2025 I have been designing RAG pipelines, agents and open-source model deployments for large finance, telecoms and industrial clients. I bring more than seven years of web development, up to the role of Tech Lead for NordNet."
+  },
+  "qa": {
+    "title": "Your questions, my answers, their sources",
+    "intro": "My RAG pipelines tie every answer to the document that proves it. This page follows the same rule: each source takes you to the relevant passage below.",
+    "items": [
+      {
+        "q": "Have you taken AI to production?",
+        "a": "Yes. I deploy and run open-source models on GPU servers, and I integrate agents into existing web and mobile applications.",
+        "quote": "Deployed and operated Qwen, LLaMA and GPT-OSS on Azure GPU VMs, with vLLM and Ollama.",
+        "ref": "Open-source models project",
+        "href": "#modeles"
+      },
+      {
+        "q": "Can you lead a team?",
+        "a": "Yes. For a year and a half I led a team of developers as Tech Lead and Scrum Master, working directly with the client.",
+        "quote": "Scrum ceremonies, KPIs, steering committees, code reviews and developer mentoring.",
+        "ref": "NordNet role, December 2023 to July 2025",
+        "href": "#nordnet"
+      },
+      {
+        "q": "What can you do around the models?",
+        "a": "The whole application around them: interface, API, authentication, deployment. It has been my job since 2018.",
+        "quote": "Rebuilt a Symfony 1.4 application on Angular 19 and Symfony 7.3.",
+        "ref": "NordNet role, December 2023 to July 2025",
+        "href": "#nordnet"
+      },
+      {
+        "q": "Are your AI skills certified?",
+        "a": "Yes, by AWS for machine learning engineering and by NVIDIA for deep learning fundamentals.",
+        "quote": "AWS Certified Machine Learning Engineer – Associate.",
+        "ref": "list of certifications",
+        "href": "#certifications"
+      }
+    ]
+  },
+  "projects": {
+    "title": "Four AI projects at Wevioo",
+    "intro": "For large organisations in finance, telecoms and industry.",
+    "items": [
+      {
+        "id": "rag",
+        "title": "Answers you can check",
+        "text": "In a business, a generated answer is only worth something if you know where it came from. I set up RAG pipelines that keep a trail from each answer back to the original documents. Readers can go to the source instead of taking the model’s word for it.",
+        "tools": "RAG, LLMs, source traceability"
+      },
+      {
+        "id": "ocr",
+        "title": "Reading Arabic and French, even handwritten",
+        "text": "Scans, print, handwriting, technical diagrams: these documents often never reach a database. I develop bilingual VLM and OCR solutions that turn them into structured information. Confidence and consistency checks go with the extraction.",
+        "tools": "VLM, OCR, structured extraction"
+      },
+      {
+        "id": "finance",
+        "title": "Agents for financial analysis",
+        "text": "Financial analysis means reading tables of figures alongside written documents. I develop agents that combine this structured and unstructured data, then produce summaries, reports and deliverables that business teams can use.",
+        "tools": "AI agents, structured and unstructured data"
+      },
+      {
+        "id": "modeles",
+        "title": "Open-source models in operation",
+        "text": "Not every project goes through a vendor’s API. I deploy and run Qwen, LLaMA and GPT-OSS on Azure GPU VMs. On the application side, I productionise agents and chatbots with FastAPI, Docker and CI/CD, in the cloud or on-premise.",
+        "tools": "vLLM, Ollama, Azure, FastAPI, Docker"
+      }
+    ]
+  },
+  "path": {
+    "title": "Experience",
+    "main": [
+      {
+        "id": "wevioo",
+        "date": "Since July 2025",
+        "role": "Senior AI Engineer",
+        "org": "Wevioo, Tunis",
+        "text": "A role created to take generative AI from proof of concept to production. Beyond the four projects above:",
+        "points": [
+          "Multi-agent platforms with LangFlow to extract, check and generate business content",
+          "Process automation with n8n and LangFlow",
+          "Envoy gateway with HTTPS proxy, selective TLS interception and dynamic routing",
+          "Web scraping, CTI and analysis based on MITRE ATT&CK",
+          "Technical responses to AI tenders: feasibility, architecture, effort and costing"
+        ]
+      },
+      {
+        "id": "nordnet",
+        "date": "December 2023 to July 2025",
+        "role": "Tech Lead and Scrum Master",
+        "org": "NordNet, at Wevioo",
+        "text": "Led a team of developers through a full application rebuild and an API modernisation.",
+        "points": [
+          "Rebuilt a Symfony 1.4 application on Angular 19 and Symfony 7.3",
+          "Moved an API from Symfony 5.2 to Symfony 6.3, with JWT authentication",
+          "Single sign-on with Keycloak, and Kong as the API gateway",
+          "GitLab CI/CD pipelines and Bamboo deployments, from development to production",
+          "Scrum ceremonies, KPIs, steering committees, code reviews and developer mentoring"
+        ]
+      }
+    ],
+    "earlier_title": "Before that, the web",
+    "earlier": [
+      {
+        "date": "Dec 2021 to Dec 2023",
+        "role": "Mid-level then Senior Developer, Angular and Symfony",
+        "org": "NordNet, at Wevioo",
+        "text": "Technical architecture, REST APIs with API Platform, performance monitoring with Kibana, Elasticsearch and Zipkin."
+      },
+      {
+        "date": "Oct 2019 to Dec 2021",
+        "role": "Web Developer, Symfony",
+        "org": "MaNewCo, at Fondative",
+        "text": "Migration from Symfony 3.4 to 4.3, Stripe online payments, Docapost electronic signature."
+      },
+      {
+        "date": "Aug to Oct 2019",
+        "role": "Full-stack Developer, React.js and Nest.js",
+        "org": "FoodMeUp, at Fondative",
+        "text": "Multilingual support for the application and production support."
+      },
+      {
+        "date": "Dec 2018 to Aug 2019",
+        "role": "Full-stack Developer, Angular and Symfony",
+        "org": "Coopérons, at Fondative",
+        "text": "State management with NgRx and a redesign of every interface, for desktop and mobile."
+      },
+      {
+        "date": "Aug to Dec 2018",
+        "role": "Full-stack Developer, Angular, NativeScript and Node.js",
+        "org": "GREXY, at Fondative",
+        "text": "WebRTC audio and video calls in a mobile app, real-time notifications with Socket.IO."
+      },
+      {
+        "date": "Jan to Aug 2018",
+        "role": "Final-year project mentor and Full-stack Developer",
+        "org": "ITGate Training, Tunis",
+        "text": "Coached students in Angular and Node.js, and contributed to a client project."
+      }
+    ]
+  },
+  "skills": {
+    "title": "Tools, by purpose",
+    "items": [
+      {
+        "use": "Build agents and RAG",
+        "list": "LangGraph, LangChain, LangFlow, n8n, Azure OpenAI (GPT-4o), Hugging Face"
+      },
+      {
+        "use": "Program for AI",
+        "list": "Python, PyTorch"
+      },
+      {
+        "use": "Serve models",
+        "list": "vLLM, Ollama, FastAPI, Docker, Kubernetes"
+      },
+      {
+        "use": "Observe",
+        "list": "Langfuse, Kibana, Elasticsearch, Zipkin"
+      },
+      {
+        "use": "Secure access",
+        "list": "Keycloak, JWT, Kong, Envoy"
+      },
+      {
+        "use": "Develop the application",
+        "list": "Angular 8 to 19, Symfony 4 to 7, API Platform, PHP, TypeScript, Node.js, NativeScript"
+      },
+      {
+        "use": "Store data",
+        "list": "MySQL, MongoDB, Redis, Firebase"
+      }
+    ]
+  },
+  "edu": {
+    "certs_title": "Certifications",
+    "certs": [
+      "AWS Certified Machine Learning Engineer – Associate",
+      "NVIDIA: Fundamentals of Deep Learning",
+      "Professional Scrum Master I (PSM I)",
+      "Responsible AI with GitHub Copilot",
+      "Career Essentials in Generative AI, Microsoft and LinkedIn",
+      "OWASP Top 10 Web Application Security for Absolute Beginners",
+      "CCNA: Introduction to Networks"
+    ],
+    "school_title": "Education",
+    "school": [
+      {
+        "what": "Génie informatique (computer engineering)",
+        "where": "Université Arabe des Sciences, Tunis, 2019 to 2022"
+      },
+      {
+        "what": "Licence appliquée (applied bachelor’s degree) in computing and communication technologies",
+        "where": "ISITCOM, 2013 to 2016"
+      }
+    ],
+    "lang_title": "Languages",
+    "langs": [
+      "Arabic: native",
+      "French: read, written and spoken",
+      "English: intermediate"
+    ]
+  },
+  "contact": {
+    "title": "Hiring an AI engineer?",
+    "text": "Write to me in English, French or Arabic. I am based in Ariana, in Greater Tunis."
+  },
+  "roles": {
+    "title": "Three roles I can take on",
+    "intro": "The first is my priority. The other two draw on the same experience.",
+    "items": [
+      {
+        "role": "Senior AI Engineer",
+        "text": "To take a generative AI project from prototype to production: document retrieval, agents, document reading, model deployment.",
+        "proofs": [
+          "RAG pipelines, financial agents, Arabic-French OCR and open-source models on GPUs",
+          "AWS Certified Machine Learning Engineer – Associate"
+        ],
+        "link": "See my current role",
+        "href": "#wevioo"
+      },
+      {
+        "role": "Full-stack Tech Lead, Angular and Symfony",
+        "text": "To modernise an ageing application and guide the team rebuilding it.",
+        "proofs": [
+          "Rebuild from Symfony 1.4 to Angular 19 and Symfony 7.3 for NordNet",
+          "A year and a half as Tech Lead and Scrum Master, PSM I certified"
+        ],
+        "link": "See the NordNet role",
+        "href": "#nordnet"
+      },
+      {
+        "role": "Applied AI Tech Lead",
+        "text": "To bring AI into an existing product, with a web development team.",
+        "proofs": [
+          "Agents and chatbots integrated into existing web and mobile applications",
+          "Led a team of developers, and contributed to technical responses to AI tenders"
+        ],
+        "link": "See the deployment project",
+        "href": "#modeles"
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{meta.title}}">
+<meta property="og:description" content="{{meta.description}}">
+<meta property="og:locale" content="{{og_locale}}">
+{{#page_url}}<link rel="canonical" href="{{page_url}}">
+<meta property="og:url" content="{{page_url}}">
+{{/page_url}}{{#alternates}}<link rel="alternate" hreflang="{{hreflang}}" href="{{href}}">
+{{/alternates}}<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}assets/style.css">
+<script type="application/ld+json">{{{jsonld}}}</script>
+<script src="{{root}}assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">{{ui.skip}}</a>
+<header class="top wrap">
+  <p class="name">{{site.name}}</p>
+  <nav aria-label="{{ui.nav}}">
+    <a href="#profils">{{nav.roles}}</a>
+    <a href="#projets">{{nav.projects}}</a>
+    <a href="#parcours">{{nav.path}}</a>
+    <a href="#contact">{{nav.contact}}</a>
+  </nav>
+  <div class="tools">
+    <a href="{{other_href}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{ui.switch_lang}}</a>
+    <button type="button" data-theme-toggle hidden aria-label="{{ui.theme}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main id="contenu">
+  <section class="hero wrap">
+    <h1>{{hero.headline}}</h1>
+    <div class="hero-foot">
+      <p>{{hero.intro}}</p>
+      <p class="actions"><a class="button" href="mailto:{{site.email}}">{{ui.write}}</a>{{#site.links}} <a class="quiet" href="{{href}}">{{label}}</a>{{/site.links}}</p>
+    </div>
+  </section>
+
+  <section class="sheet" id="questions">
+    <div class="wrap">
+      <div class="intro"><h2>{{qa.title}}</h2><p>{{qa.intro}}</p></div>
+      {{#qa.items}}<article class="qa">
+        <div><h3>{{q}}</h3><p>{{a}}</p></div>
+        <figure>
+          <blockquote>{{quote}}</blockquote>
+          <figcaption><a href="{{href}}">{{ui.source}} {{ref}}</a></figcaption>
+        </figure>
+      </article>
+      {{/qa.items}}
+    </div>
+  </section>
+
+  <section class="wrap block" id="profils">
+    <div class="intro"><h2>{{roles.title}}</h2><p>{{roles.intro}}</p></div>
+    <div class="roles">
+      {{#roles.items}}<article>
+        <h3>{{role}}</h3>
+        <p>{{text}}</p>
+        <ul>{{#proofs}}<li>{{.}}</li>{{/proofs}}</ul>
+        <a href="{{href}}">{{link}}</a>
+      </article>
+      {{/roles.items}}
+    </div>
+  </section>
+
+  <section class="wrap block" id="projets">
+    <div class="intro"><h2>{{projects.title}}</h2><p>{{projects.intro}}</p></div>
+    {{#projects.items}}<article class="row target" id="{{id}}">
+      <h3>{{title}}</h3>
+      <div><p>{{text}}</p><p class="muted">{{tools}}</p><a class="back" href="#questions">{{ui.back}}</a></div>
+    </article>
+    {{/projects.items}}
+  </section>
+
+  <section class="wrap block" id="parcours">
+    <div class="intro"><h2>{{path.title}}</h2></div>
+    {{#path.main}}<article class="row target" id="{{id}}">
+      <div><h3>{{role}}</h3><p class="muted">{{org}}<br>{{date}}</p></div>
+      <div><p>{{text}}</p><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul><a class="back" href="#questions">{{ui.back}}</a></div>
+    </article>
+    {{/path.main}}
+    <h3 class="earlier-title">{{path.earlier_title}}</h3>
+    <ol class="earlier">
+      {{#path.earlier}}<li>
+        <p class="muted">{{date}}</p>
+        <div><h4>{{role}}</h4><p class="muted">{{org}}</p><p>{{text}}</p></div>
+      </li>
+      {{/path.earlier}}
+    </ol>
+  </section>
+
+  <section class="wrap block">
+    <div class="intro"><h2>{{skills.title}}</h2></div>
+    <dl class="skills">
+      {{#skills.items}}<div><dt>{{use}}</dt><dd>{{list}}</dd></div>
+      {{/skills.items}}
+    </dl>
+  </section>
+
+  <section class="wrap block edu">
+    <div class="target" id="certifications"><h2>{{edu.certs_title}}</h2><ul>{{#edu.certs}}<li>{{.}}</li>{{/edu.certs}}</ul><a class="back" href="#questions">{{ui.back}}</a></div>
+    <div>
+      <h2>{{edu.school_title}}</h2>
+      {{#edu.school}}<p>{{what}}<br><span class="muted">{{where}}</span></p>{{/edu.school}}
+      <h2>{{edu.lang_title}}</h2>
+      <ul>{{#edu.langs}}<li>{{.}}</li>{{/edu.langs}}</ul>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>{{contact.title}}</h2>
+    <p>{{contact.text}}</p>
+    <p class="actions"><a href="mailto:{{site.email}}">{{site.email}}</a>{{#site.links}} <a href="{{href}}">{{label}}</a>{{/site.links}}</p>
+  </div>
+</footer>
+</body>
+</html>
