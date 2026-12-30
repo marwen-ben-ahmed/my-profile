@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Construit dist/ : une page complète par langue. Python 3 seul, sans dépendance."""
-import html, json, os, re, shutil
+"""Construit dist/ : accueil et études de cas, en français et en anglais. Python 3 seul.
+
+  python3 tools/build.py              version publique
+  python3 tools/build.py --brouillon  affiche aussi les rubriques encore vides (ne se publie pas)"""
+import html, json, os, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,6 +72,20 @@ def render(nodes, scopes):
     return "".join(out)
 
 
+def template(name):
+    """Lit un gabarit de src/ et y insère les morceaux communs : {{>nom}} -> src/partials/nom.html"""
+    src = (ROOT / "src" / name).read_text("utf-8")
+    return parse(re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", lambda m: (ROOT / f"src/partials/{m[1]}.html").read_text("utf-8"), src))
+
+
+def studies(lang):
+    """Études de cas, avec un indicateur has_xxx pour n'afficher une rubrique que si elle est remplie."""
+    items = load(f"etudes.{lang}.json")
+    for c in items:
+        c.update({f"has_{k}": bool(v) for k, v in list(c.items()) if isinstance(v, list)})
+    return items
+
+
 def load(name):
     try:
         return json.loads((ROOT / "content" / name).read_text("utf-8"))
@@ -77,43 +94,69 @@ def load(name):
 
 
 def main():
+    draft = "--brouillon" in sys.argv
     site = load("site.json")
     default = site.get("default_lang", "fr")
     other = {"fr": "en", "en": "fr"}
     base = (site.get("url") or os.environ.get("SITE_URL") or "").rstrip("/")
-    tree = parse((ROOT / "src/template.html").read_text("utf-8"))
+    home_tree, case_tree = template("template.html"), template("etude.html")
     dist = ROOT / "dist"
     shutil.rmtree(dist, ignore_errors=True)
     dist.mkdir()
     shutil.copytree(ROOT / "src/assets", dist / "assets")
-    public = ROOT / "src/public"  # fichiers copiés à la racine : CNAME, favicon...
+    public = ROOT / "src/public"  # fichiers copiés à la racine : CNAME, favicon, CV...
     if public.exists():
         shutil.copytree(public, dist, dirs_exist_ok=True)
-    path = {l: "" if l == default else f"{l}/" for l in LANGS}
-    for lang in LANGS:
-        text = load(f"{lang}.json")
-        person = {"@context": "https://schema.org", "@type": "Person", "name": site["name"],
-                  "jobTitle": text["meta"]["job_title"], "description": text["meta"]["description"],
-                  "sameAs": [l["href"] for l in site.get("links", [])]}
+    prefix = {l: "" if l == default else f"{l}/" for l in LANGS}
+    folder = {"fr": "projets", "en": "projects"}
+    text = {l: load(f"{l}.json") for l in LANGS}
+    cases = {l: studies(l) for l in LANGS}
+    by_id = {l: {c["id"]: c for c in cases[l]} for l in LANGS}
+    for l in LANGS:
+        for c in cases[l]:
+            c["path"] = f"{prefix[l]}{folder[l]}/{c['slug']}/"
+    urls = []
+
+    def write(tree, lang, path, other_path, meta, extra):
+        """path : adresse de la page depuis la racine du site, par exemple « en/projects/xxx/ »."""
+        root = "../" * path.count("/")
+        o = other[lang]
+        person = {"@type": "Person", "name": site["name"], "jobTitle": text[lang]["meta"]["job_title"],
+                  "description": text[lang]["meta"]["description"], "sameAs": [l["href"] for l in site.get("links", [])]}
         if base:
             person["url"] = f"{base}/"
-        alternates = [{"hreflang": l, "href": f"{base}/{path[l]}"} for l in LANGS] if base else []
+        data = {"@context": "https://schema.org", **person}
+        if extra.get("case"):
+            data = {"@context": "https://schema.org", "@type": "TechArticle", "headline": extra["case"]["title"],
+                    "description": meta["description"], "inLanguage": lang, "author": person}
+        pair = {lang: path, o: other_path}
+        alternates = [{"hreflang": l, "href": f"{base}/{pair[l]}"} for l in LANGS] if base else []
         if base:
-            alternates.append({"hreflang": "x-default", "href": f"{base}/"})
-        root = "" if lang == default else "../"
+            alternates.append({"hreflang": "x-default", "href": f"{base}/{pair[default]}"})
+            urls.append(f"{base}/{path}")
+        ctx = {"site": site, "lang": lang, "other_lang": o, "root": root, "og_locale": LANGS[lang], "og_other": LANGS[o],
+               "other_href": f"{root}{other_path}index.html", "page_url": f"{base}/{path}" if base else "",
+               "share_url": f"{base}/partage-{lang}.png" if base else "", "alternates": alternates, "draft": draft,
+               "home": "" if path == prefix[lang] else f"{root}{prefix[lang]}index.html",
+               "cv_href": f"{root}cv/CV-Marwen-Ben-Ahmed-{lang.upper()}.pdf",
+               "jsonld": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}
+        target = dist / path
+        target.mkdir(parents=True, exist_ok=True)
+        (target / "index.html").write_text(render(tree, [ctx, text[lang], {"meta": meta}, extra]), "utf-8")
+
+    for lang in LANGS:
         o = other[lang]
-        ctx = {"site": site, "lang": lang, "other_lang": o, "root": root, "og_locale": LANGS[lang],
-               "other_href": f"{root}{path[o]}index.html", "page_url": f"{base}/{path[lang]}" if base else "",
-               "alternates": alternates,
-               "jsonld": json.dumps(person, ensure_ascii=False).replace("<", "\\u003c")}
-        folder = dist / path[lang]
-        folder.mkdir(exist_ok=True)
-        (folder / "index.html").write_text(render(tree, [ctx, text]), "utf-8")
+        write(home_tree, lang, prefix[lang], prefix[o], text[lang]["meta"], {"cases": cases[lang]})
+        for c in cases[lang]:
+            meta = {"title": f"{c['title']} | {site['name']}", "description": c["description"]}
+            write(case_tree, lang, c["path"], by_id[o][c["id"]]["path"], meta,
+                  {"case": {**text[lang]["case"], "title": c["title"]}, "c": c,
+                   "others": [x for x in cases[lang] if x is not c]})
     if base:
-        urls = "".join(f"<url><loc>{html.escape(base)}/{path[l]}</loc></url>" for l in LANGS)
+        body = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in urls)
         (dist / "sitemap.xml").write_text(
-            f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', "utf-8")
-    print("dist/ construit : français et anglais")
+            f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>', "utf-8")
+    print(f"dist/ construit : {len(LANGS)} langues, {len(cases[default])} études de cas" + (", MODE BROUILLON" if draft else ""))
 
 
 if __name__ == "__main__":

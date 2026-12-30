@@ -1,0 +1,418 @@
+[
+  {
+    "id": "rag",
+    "slug": "rag-connaissances-entreprise",
+    "title": "RAG d’entreprise et accès aux connaissances",
+    "short": "RAG d’entreprise",
+    "description": "Étude de cas : des pipelines RAG qui relient chaque réponse générée à ses documents d’origine. Architecture, flux de données et choix d’ingénierie.",
+    "lead": "Des réponses générées que l’on peut vérifier, parce que chacune renvoie à ses documents d’origine.",
+    "card": "Une réponse générée n’a de valeur en entreprise que si l’on sait d’où elle vient. Je mets en place des pipelines RAG qui en gardent la trace.",
+    "problem": "Dans une grande organisation, la réponse existe souvent déjà, mais elle est dispersée dans des documents. Un modèle de langage seul peut répondre avec assurance et se tromper. Sans source, personne ne peut s’appuyer sur sa réponse pour décider.",
+    "challenges": [
+      "Retrouver le bon passage, pas seulement le bon document",
+      "Limiter la réponse à ce que disent les documents trouvés",
+      "Conserver l’origine de chaque information jusqu’à l’écran de l’utilisateur"
+    ],
+    "role": [
+      "Mise en place des pipelines RAG",
+      "Traçabilité des réponses jusqu’aux sources documentaires",
+      "Intégration des chatbots dans des applications web et mobiles existantes"
+    ],
+    "flow": [
+      {
+        "step": "Documents",
+        "does": "Chaque document entre avec son identité : titre, page, emplacement.",
+        "sample": "document : contrat de service\npage : 4"
+      },
+      {
+        "step": "Passages",
+        "does": "Le texte est découpé en passages. Chacun garde la référence de sa page.",
+        "sample": "passage : « Préavis de résiliation : trois mois. »\norigine : contrat de service, page 4"
+      },
+      {
+        "step": "Recherche",
+        "does": "La question de l’utilisateur sert à retrouver les passages les plus proches.",
+        "sample": "question : « Quel est le préavis ? »\ntrouvé : contrat de service, page 4"
+      },
+      {
+        "step": "Réponse",
+        "does": "Le modèle rédige à partir des passages trouvés.",
+        "sample": "réponse : « Trois mois. »\nsource : [1]"
+      },
+      {
+        "step": "Vérification",
+        "does": "L’utilisateur remonte de la réponse au passage d’origine.",
+        "sample": "[1] contrat de service, page 4\n« Préavis de résiliation : trois mois. »"
+      }
+    ],
+    "layers": [
+      {
+        "name": "Application existante",
+        "parts": [
+          "Web",
+          "Mobile"
+        ]
+      },
+      {
+        "name": "Service d’IA",
+        "parts": [
+          "API FastAPI",
+          "Chatbot"
+        ]
+      },
+      {
+        "name": "Pipeline RAG",
+        "parts": [
+          "Recherche de passages",
+          "Génération par LLM",
+          "Traçabilité des sources"
+        ]
+      },
+      {
+        "name": "Sources",
+        "parts": [
+          "Documents de l’organisation"
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "what": "Suivre la source tout au long du pipeline",
+        "why": "La référence accompagne le passage de l’entrée à la réponse. La retrouver après coup serait bien moins fiable."
+      },
+      {
+        "what": "Intégrer l’IA aux outils existants",
+        "why": "L’utilisateur pose sa question dans l’application qu’il connaît, sans changer d’outil."
+      }
+    ],
+    "safety": [
+      "Chaque réponse peut être confrontée à son document d’origine",
+      "Déploiement possible dans le cloud ou sur site, selon les contraintes de l’organisation"
+    ],
+    "evaluation": [],
+    "results": [],
+    "demo": [],
+    "tech": [
+      "RAG",
+      "LLM",
+      "FastAPI",
+      "Docker",
+      "CI/CD"
+    ],
+    "cv": "Pipelines RAG avec traçabilité des réponses jusqu’aux sources documentaires"
+  },
+  {
+    "id": "ocr",
+    "slug": "documents-arabe-francais",
+    "title": "Intelligence documentaire arabe-français",
+    "short": "Documents arabe-français",
+    "description": "Étude de cas : extraction structurée par OCR et VLM à partir de documents arabes et français, imprimés, manuscrits ou techniques.",
+    "lead": "Transformer des scans, des manuscrits et des schémas techniques, en arabe et en français, en informations structurées.",
+    "card": "Scans, imprimés, écriture à la main, schémas techniques. Je développe des solutions OCR et VLM bilingues qui en tirent des informations structurées.",
+    "problem": "Une partie de l’information utile reste enfermée dans du papier numérisé. Tant qu’elle n’est pas structurée, elle ne peut être ni recherchée, ni contrôlée, ni reprise dans un logiciel. La ressaisir à la main est long et source d’erreurs.",
+    "challenges": [
+      "Deux langues et deux sens de lecture, parfois sur la même page",
+      "Des écritures manuscrites et des scans de qualité inégale",
+      "Des schémas techniques, où la position compte autant que le texte",
+      "Savoir quand le modèle n’est pas sûr de lui"
+    ],
+    "role": [
+      "Développement des solutions VLM et OCR bilingues",
+      "Extraction structurée à partir de documents scannés, imprimés, manuscrits et de schémas techniques",
+      "Mise en place des contrôles de confiance et de cohérence"
+    ],
+    "flow": [
+      {
+        "step": "Image",
+        "does": "Le document arrive sous forme d’image : scan, photo d’un imprimé, manuscrit ou schéma.",
+        "sample": "fichier : formulaire scanné\nlangues : arabe, français"
+      },
+      {
+        "step": "Lecture",
+        "does": "L’OCR et le modèle vision-langage lisent le contenu dans les deux langues.",
+        "sample": "N° de contrat : 2048\nرقم العقد: 2048"
+      },
+      {
+        "step": "Structure",
+        "does": "Le texte lu est rangé dans des champs définis à l’avance.",
+        "sample": "numero_contrat : 2048\ndate_signature : 12/03/2024"
+      },
+      {
+        "step": "Contrôles",
+        "does": "Chaque champ reçoit un niveau de confiance et passe des tests de cohérence.",
+        "sample": "numero_contrat : confiance haute\ndate_signature : confiance basse, à vérifier"
+      },
+      {
+        "step": "Utilisation",
+        "does": "L’information structurée peut rejoindre une application métier.",
+        "sample": "1 champ validé\n1 champ à vérifier"
+      }
+    ],
+    "layers": [
+      {
+        "name": "Entrées",
+        "parts": [
+          "Scans",
+          "Imprimés",
+          "Manuscrits",
+          "Schémas techniques"
+        ]
+      },
+      {
+        "name": "Lecture",
+        "parts": [
+          "OCR",
+          "VLM",
+          "Arabe et français"
+        ]
+      },
+      {
+        "name": "Contrôles",
+        "parts": [
+          "Confiance",
+          "Cohérence"
+        ]
+      },
+      {
+        "name": "Sortie",
+        "parts": [
+          "Informations structurées"
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "what": "Utiliser un VLM avec l’OCR",
+        "why": "L’OCR lit des caractères. Un modèle vision-langage tient aussi compte de la mise en page et des schémas."
+      },
+      {
+        "what": "Contrôler avant de transmettre",
+        "why": "Une erreur signalée se corrige. Une erreur silencieuse se propage dans les systèmes suivants."
+      }
+    ],
+    "safety": [
+      "Contrôles de confiance sur les informations extraites",
+      "Contrôles de cohérence avant utilisation"
+    ],
+    "evaluation": [],
+    "results": [],
+    "demo": [],
+    "tech": [
+      "VLM",
+      "OCR",
+      "Extraction structurée"
+    ],
+    "cv": "Solutions VLM et OCR arabe-français pour l’extraction structurée de scans, imprimés, manuscrits et schémas techniques"
+  },
+  {
+    "id": "finance",
+    "slug": "agents-analyse-financiere",
+    "title": "IA agentique pour l’analyse financière",
+    "short": "Agents financiers",
+    "description": "Étude de cas : des agents IA qui combinent données structurées et non structurées pour produire des synthèses et des rapports financiers.",
+    "lead": "Des agents qui croisent des chiffres et des textes, puis produisent des synthèses et des rapports exploitables.",
+    "card": "Une analyse financière croise des tableaux et des textes. Je développe des agents qui les combinent et produisent des livrables pour les équipes métier.",
+    "problem": "Pour analyser une situation financière, il faut lire des tableaux de chiffres, mais aussi les textes qui les expliquent. Ce travail de rapprochement prend du temps, et le résultat doit prendre une forme que l’équipe métier peut réutiliser.",
+    "challenges": [
+      "Combiner des données structurées et non structurées dans une même analyse",
+      "Répartir le travail entre plusieurs étapes sans perdre le contexte",
+      "Produire un livrable métier, pas une simple conversation"
+    ],
+    "role": [
+      "Développement des agents d’analyse financière",
+      "Combinaison de données structurées et non structurées",
+      "Production de synthèses, de rapports et de livrables métier"
+    ],
+    "flow": [
+      {
+        "step": "Données",
+        "does": "L’agent reçoit des tableaux et des documents écrits.",
+        "sample": "tableau : ventes par trimestre\ntexte : commentaire de gestion"
+      },
+      {
+        "step": "Lecture",
+        "does": "Les chiffres et les textes sont lus séparément, chacun avec une méthode adaptée.",
+        "sample": "T1 : 100, T2 : 120\n« Un nouveau contrat démarre au T2. »"
+      },
+      {
+        "step": "Rapprochement",
+        "does": "L’agent relie les variations aux explications trouvées dans les textes.",
+        "sample": "hausse au T2 : +20 %\nexplication : nouveau contrat"
+      },
+      {
+        "step": "Synthèse",
+        "does": "L’analyse est rédigée dans un format attendu par l’équipe métier.",
+        "sample": "« Les ventes progressent de 20 % au T2,\navec le démarrage d'un nouveau contrat. »"
+      },
+      {
+        "step": "Livrable",
+        "does": "La synthèse devient un rapport ou un autre document exploitable.",
+        "sample": "rapport : analyse trimestrielle\nsections : chiffres, explications"
+      }
+    ],
+    "layers": [
+      {
+        "name": "Livrables",
+        "parts": [
+          "Synthèses",
+          "Rapports"
+        ]
+      },
+      {
+        "name": "Agents",
+        "parts": [
+          "Analyse",
+          "Rapprochement",
+          "Rédaction"
+        ]
+      },
+      {
+        "name": "Données",
+        "parts": [
+          "Structurées",
+          "Non structurées"
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "what": "Traiter chiffres et textes dans la même analyse",
+        "why": "Un chiffre sans explication ne suffit pas à décider, une explication sans chiffre non plus."
+      },
+      {
+        "what": "Viser le livrable final",
+        "why": "L’équipe métier reçoit une synthèse ou un rapport, pas une réponse à recopier."
+      }
+    ],
+    "safety": [],
+    "evaluation": [],
+    "results": [],
+    "demo": [],
+    "tech": [
+      "Agents IA",
+      "LLM",
+      "Données structurées et non structurées"
+    ],
+    "cv": "Agents d’analyse financière combinant données structurées et non structurées"
+  },
+  {
+    "id": "modeles",
+    "slug": "infrastructure-llm-open-source",
+    "title": "Infrastructure de production pour LLM open source",
+    "short": "LLM open source",
+    "description": "Étude de cas : déploiement et exploitation de Qwen, LLaMA et GPT-OSS sur des VM GPU Azure avec vLLM et Ollama, exposés par FastAPI.",
+    "lead": "Déployer et exploiter Qwen, LLaMA et GPT-OSS sur des VM GPU, puis les rendre utilisables par des applications réelles.",
+    "card": "Je déploie et j’exploite Qwen, LLaMA et GPT-OSS sur des VM GPU Azure avec vLLM et Ollama, puis j’industrialise les agents avec FastAPI, Docker et CI/CD.",
+    "problem": "Une démonstration d’IA convainc vite. La mettre au service d’une application en production demande autre chose : héberger le modèle, l’exposer proprement et pouvoir le mettre à jour. L’organisation peut aussi vouloir choisir où tourne le modèle.",
+    "challenges": [
+      "Faire tenir des modèles exigeants sur les GPU disponibles",
+      "Servir plusieurs familles de modèles",
+      "Relier l’IA à des applications web et mobiles qui existent déjà",
+      "Déployer dans le cloud comme sur site"
+    ],
+    "role": [
+      "Déploiement et exploitation de modèles open source sur des VM GPU Azure",
+      "Intégration des chatbots et agents dans des applications existantes",
+      "Industrialisation avec FastAPI, Docker et CI/CD"
+    ],
+    "flow": [
+      {
+        "step": "Application",
+        "does": "Une application web ou mobile envoie une demande.",
+        "sample": "demande : « Résume ce document. »"
+      },
+      {
+        "step": "API",
+        "does": "FastAPI reçoit la demande, la vérifie et la transmet.",
+        "sample": "entrée : valide\nservice : résumé"
+      },
+      {
+        "step": "Serveur de modèles",
+        "does": "vLLM ou Ollama fait tourner le modèle choisi.",
+        "sample": "modèle : Qwen\nserveur : vLLM"
+      },
+      {
+        "step": "GPU",
+        "does": "Le calcul s’exécute sur une VM GPU.",
+        "sample": "machine : VM GPU Azure"
+      },
+      {
+        "step": "Réponse",
+        "does": "Le résultat revient à l’application par la même API.",
+        "sample": "résumé : « Le document présente… »"
+      }
+    ],
+    "layers": [
+      {
+        "name": "Applications",
+        "parts": [
+          "Web",
+          "Mobile"
+        ]
+      },
+      {
+        "name": "API",
+        "parts": [
+          "FastAPI",
+          "Chatbots et agents"
+        ]
+      },
+      {
+        "name": "Service des modèles",
+        "parts": [
+          "vLLM",
+          "Ollama"
+        ]
+      },
+      {
+        "name": "Modèles",
+        "parts": [
+          "Qwen",
+          "LLaMA",
+          "GPT-OSS"
+        ]
+      },
+      {
+        "name": "Infrastructure",
+        "parts": [
+          "VM GPU Azure",
+          "Docker",
+          "CI/CD"
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "what": "Exploiter des modèles open source",
+        "why": "L’organisation garde la main sur le modèle et sur l’endroit où il tourne."
+      },
+      {
+        "what": "Placer une API entre l’application et le modèle",
+        "why": "On peut changer de modèle sans réécrire l’application."
+      },
+      {
+        "what": "Livrer l’IA comme un logiciel",
+        "why": "Docker et CI/CD rendent les déploiements reproductibles, dans le cloud ou sur site."
+      }
+    ],
+    "safety": [
+      "Déploiements reproductibles avec Docker et CI/CD",
+      "Environnements cloud et sur site"
+    ],
+    "evaluation": [],
+    "results": [],
+    "demo": [],
+    "tech": [
+      "vLLM",
+      "Ollama",
+      "Qwen",
+      "LLaMA",
+      "GPT-OSS",
+      "Azure",
+      "FastAPI",
+      "Docker",
+      "CI/CD"
+    ],
+    "cv": "Déploiement et exploitation de Qwen, LLaMA et GPT-OSS sur des VM GPU Azure avec vLLM et Ollama, intégration par FastAPI, Docker et CI/CD"
+  }
+]

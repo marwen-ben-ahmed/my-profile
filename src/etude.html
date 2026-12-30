@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+{{>head}}</head>
+<body>
+{{>header}}
+<main id="contenu" class="study">
+  <div class="wrap study-head">
+    <p><a class="crumb" href="{{home}}#{{c.id}}">{{case.home}}</a></p>
+    <h1>{{c.title}}</h1>
+    <p class="lead">{{c.lead}}</p>
+    <dl class="meta">
+      <div><dt>{{case.context_k}}</dt><dd>{{case.context_v}}</dd></div>
+      <div><dt>{{case.period_k}}</dt><dd>{{case.period_v}}</dd></div>
+      <div><dt>{{case.tech_k}}</dt><dd><ul class="tags">{{#c.tech}}<li>{{.}}</li>{{/c.tech}}</ul></dd></div>
+    </dl>
+  </div>
+
+  <section class="sheet">
+    <div class="wrap">
+      <div class="intro"><h2>{{case.flow}}</h2><p class="muted">{{case.flow_note}}</p></div>
+      <ol class="flow" data-flow>
+        {{#c.flow}}<li><h3>{{step}}</h3><p>{{does}}</p><figure><figcaption>{{case.sample}}</figcaption><pre>{{sample}}</pre></figure></li>
+        {{/c.flow}}
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap study-body">
+    <section class="row"><h2>{{case.problem}}</h2><p>{{c.problem}}</p></section>
+    <section class="row"><h2>{{case.challenges}}</h2><ul>{{#c.challenges}}<li>{{.}}</li>{{/c.challenges}}</ul></section>
+    <section class="row"><h2>{{case.role}}</h2><ul>{{#c.role}}<li>{{.}}</li>{{/c.role}}</ul></section>
+    <section class="row">
+      <div><h2>{{case.arch}}</h2><p class="muted">{{case.arch_note}}</p></div>
+      <ol class="layers">{{#c.layers}}<li><h3>{{name}}</h3><ul>{{#parts}}<li>{{.}}</li>{{/parts}}</ul></li>{{/c.layers}}</ol>
+    </section>
+    <section class="row"><h2>{{case.decisions}}</h2><dl class="decisions">{{#c.decisions}}<div><dt>{{what}}</dt><dd>{{why}}</dd></div>{{/c.decisions}}</dl></section>
+    {{#c.has_safety}}<section class="row"><h2>{{case.safety}}</h2><ul>{{#c.safety}}<li>{{.}}</li>{{/c.safety}}</ul></section>
+    {{/c.has_safety}}{{^c.has_safety}}{{#draft}}<section class="row"><h2>{{case.safety}}</h2><p class="draft">{{ui.draft}}</p></section>
+    {{/draft}}{{/c.has_safety}}{{#c.has_evaluation}}<section class="row"><h2>{{case.evaluation}}</h2><ul>{{#c.evaluation}}<li>{{.}}</li>{{/c.evaluation}}</ul></section>
+    {{/c.has_evaluation}}{{^c.has_evaluation}}{{#draft}}<section class="row"><h2>{{case.evaluation}}</h2><p class="draft">{{ui.draft}}</p></section>
+    {{/draft}}{{/c.has_evaluation}}{{#c.has_results}}<section class="row"><h2>{{case.results}}</h2><ul>{{#c.results}}<li>{{.}}</li>{{/c.results}}</ul></section>
+    {{/c.has_results}}{{^c.has_results}}{{#draft}}<section class="row"><h2>{{case.results}}</h2><p class="draft">{{ui.draft}}</p></section>
+    {{/draft}}{{/c.has_results}}{{#c.has_demo}}<section class="row"><h2>{{case.demo}}</h2><div>{{#c.demo}}<figure><img src="{{root}}assets/img/{{file}}" width="{{width}}" height="{{height}}" alt="{{alt}}" loading="lazy"></figure>{{/c.demo}}</div></section>
+    {{/c.has_demo}}{{^c.has_demo}}{{#draft}}<section class="row"><h2>{{case.demo}}</h2><p class="draft">{{ui.draft}}</p></section>
+    {{/draft}}{{/c.has_demo}}
+  </div>
+
+  <nav class="wrap block" aria-labelledby="autres">
+    <h2 id="autres">{{case.next}}</h2>
+    <ul class="others">{{#others}}<li><a href="{{root}}{{path}}index.html">{{title}}</a></li>{{/others}}</ul>
+  </nav>
+</main>
+{{>footer}}
+</body>
+</html>

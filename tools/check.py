@@ -33,6 +33,13 @@ def flat(v, p=""):
 
 def content():
     site, fr, en = (json.loads((ROOT / f"content/{n}.json").read_text("utf-8")) for n in ("site", "fr", "en"))
+    cases = [json.loads((ROOT / f"content/etudes.{n}.json").read_text("utf-8")) for n in ("fr", "en")]
+    if [c["id"] for c in cases[0]] != [c["id"] for c in cases[1]]:
+        err("études de cas : identifiants ou ordre différents entre les deux langues")
+    empty = [f"{c['id']} : {k}" for c in cases[0] for k, v in c.items() if v == []]
+    if empty:
+        print("À COMPLÉTER (rubriques vides, masquées en ligne) :", ", ".join(empty))
+    fr["etudes"], en["etudes"] = cases
     a, b = dict(flat(fr)), dict(flat(en))
     for k in a.keys() - b.keys():
         err(f"{k} : présent en français, absent en anglais")
@@ -123,13 +130,16 @@ class Page(HTMLParser):
 def pages():
     dist = ROOT / "dist"
     files = sorted(dist.rglob("index.html"))
-    if len(files) != 2:
-        err("dist/ doit contenir deux pages : lancez tools/build.py")
+    expected = 2 + 2 * len(json.loads((ROOT / "content/etudes.fr.json").read_text("utf-8")))
+    if len(files) != expected:
+        err(f"dist/ doit contenir {expected} pages : lancez tools/build.py")
     parsed = {}
     for f in files:
         text = f.read_text("utf-8")
         p = parsed[f.resolve()] = Page()
         p.feed(text)
+        if 'class="draft"' in text:
+            err(f"{f.relative_to(dist)} : version brouillon, relancez tools/build.py sans --brouillon")
         if "{{" in text:
             err(f"{f.relative_to(dist)} : balise de gabarit non remplacée")
     for f, p in parsed.items():
