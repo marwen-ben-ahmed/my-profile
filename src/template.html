@@ -5,59 +5,76 @@
 <body>
 {{>header}}
 <main id="contenu">
-  <section class="hero wrap">
-    <div class="hero-text">
-      <p class="position">{{hero.position}}</p>
-      <h1>{{hero.headline}}</h1>
-      <p class="lead">{{hero.intro}}</p>
-      <p class="actions">
-        <a class="button" href="#projets">{{ui.explore}}</a>
-        <a class="button second" href="{{cv_href}}" download>{{ui.cv}}</a>
-      </p>
-      <p class="actions links">
-        <a href="mailto:{{site.email}}">{{ui.contact}}</a>
-        {{#site.links}}<a href="{{href}}">{{label}}</a>{{/site.links}}
-      </p>
-    </div>
-    <figure class="trace">
-      <div class="trace-doc">
-        <p class="trace-title">{{trace.doc}}</p>
-        <p>{{trace.l1}} <mark>{{trace.l2}}</mark></p>
-        <p>{{trace.l3}}</p>
-        <p class="muted">{{trace.page}}</p>
+  <div class="deep">
+    <section class="hero wrap">
+      <div>
+        <p class="position">{{hero.position}}</p>
+        <h1>{{hero.headline}}</h1>
+        <p class="lead">{{hero.intro}}</p>
+        <p class="actions">
+          <a class="button" href="#projets">{{ui.explore}}</a>
+          <a class="button second" href="{{cv_href}}" download>{{ui.cv}}</a>
+        </p>
+        <p class="actions links">
+          <a href="mailto:{{site.email}}">{{ui.contact}}</a>
+          {{#site.links}}<a href="{{href}}">{{label}}</a>{{/site.links}}
+        </p>
       </div>
-      <div class="trace-answer">
-        <p class="muted">{{trace.question}}</p>
-        <p class="trace-reply">{{trace.answer}}</p>
-        <p class="trace-source"><a href="{{cv_href}}" download>{{ui.source}} {{trace.source}}</a></p>
-      </div>
-      <figcaption>{{trace.caption}}</figcaption>
-    </figure>
-  </section>
-
-  <dl class="facts wrap">
-    {{#facts}}<div><dt>{{k}}</dt><dd>{{v}}</dd></div>
-    {{/facts}}
-  </dl>
+      <figure class="trace">
+        <ol>
+          <li><p class="muted">{{trace.k1}}</p><p class="ask">{{trace.question}}</p></li>
+          <li><p class="muted">{{trace.k2}}</p><p class="passage">{{trace.l1}} <mark>{{trace.l2}}</mark></p></li>
+          <li><p class="muted">{{trace.k3}}</p><p class="reply">{{trace.answer}}</p><p><a href="{{cv_href}}" download>{{ui.source}} {{trace.where}}</a></p></li>
+        </ol>
+        <figcaption>{{trace.caption}}</figcaption>
+      </figure>
+    </section>
+    <dl class="facts wrap">
+      {{#facts}}<div><dt>{{k}}</dt><dd>{{v}}</dd></div>
+      {{/facts}}
+    </dl>
+  </div>
 
   <section class="wrap block" id="projets">
     <div class="intro"><h2>{{projects.title}}</h2><p>{{projects.intro}}</p></div>
-    <div class="cases">
-      {{#cases}}<article id="{{id}}">
-        <h3>{{title}}</h3>
-        <p class="state">{{state}}</p>
-        <ol class="chain">{{#flow}}<li>{{step}}</li>{{/flow}}</ol>
-        <p>{{card}}</p>
-        <ul class="tags">{{#tech}}<li>{{.}}</li>{{/tech}}</ul>
-        <p class="more"><a href="{{root}}{{path}}index.html" aria-label="{{ui.read}} : {{title}}">{{ui.read}}</a></p>
-      </article>
-      {{/cases}}
+    {{#cases}}<article class="case" id="{{id}}">
+      <div class="case-text">
+        <div><p class="state {{kind}}">{{state}}</p><h3>{{title}}</h3></div>
+        <div><p>{{card}}</p><p class="more"><a href="{{root}}{{path}}index.html" aria-label="{{ui.read}} : {{title}}">{{ui.read}}</a></p></div>
+      </div>
+      {{>schemas}}
+    </article>
+    {{/cases}}
+  </section>
+
+  <section class="band" id="leadership">
+    <div class="wrap">
+      <div class="intro"><h2>{{lead.title}}</h2><p>{{lead.intro}}</p></div>
+      <figure class="shift">
+        <div class="bar-old"><strong>{{lead.before_stack}}</strong> <span>{{lead.old_k}}</span></div>
+        <p class="overlap">{{lead.overlap}}</p>
+        <div class="bar-new"><span>{{lead.new_k}}</span><ul>{{#lead.after_items}}<li><strong>{{k}}</strong> <span>{{v}}</span></li>{{/lead.after_items}}</ul></div>
+        <figcaption>{{lead.bar_note}}</figcaption>
+      </figure>
+      <p class="around">{{lead.around}}</p>
+      <dl class="grid4">{{#lead.items}}<div><dt>{{k}}</dt><dd>{{v}}</dd></div>{{/lead.items}}</dl>
     </div>
   </section>
 
-  <section class="sheet gap" id="questions">
+  <section class="wrap block" id="expertise">
+    <div class="intro"><h2>{{skills.title}}</h2></div>
+    <div class="skills">
+      {{#skills.groups}}<section><h3>{{title}}</h3>
+        <dl>{{#items}}<div><dt>{{use}}</dt><dd><p>{{how}}</p><p class="muted">{{list}}</p></dd></div>{{/items}}</dl>
+      </section>
+      {{/skills.groups}}
+    </div>
+  </section>
+
+  <section class="band" id="questions">
     <div class="wrap">
       <div class="intro"><h2>{{qa.title}}</h2><p>{{qa.intro}}</p></div>
+      <div class="qas">
       {{#qa.items}}<article class="qa">
         <div><h3>{{q}}</h3><p>{{a}}</p></div>
         <figure>
@@ -66,53 +83,20 @@
         </figure>
       </article>
       {{/qa.items}}
-    </div>
-  </section>
-
-  <section class="wrap block" id="leadership">
-    <div class="intro"><h2>{{lead.title}}</h2><p>{{lead.intro}}</p></div>
-    <div class="shift">
-      <div class="shift-side"><h3>{{lead.before}}</h3><p class="box old"><strong>{{lead.before_stack}}</strong> {{lead.before_text}}</p></div>
-      <svg class="shift-arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M0 12h44M34 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
-      <div class="shift-side"><h3>{{lead.after}}</h3><div class="shift-new">{{#lead.after_items}}<p class="box"><strong>{{k}}</strong> {{v}}</p>{{/lead.after_items}}</div></div>
-    </div>
-    <p class="around">{{lead.around}}</p>
-    <dl class="grid4">{{#lead.items}}<div><dt>{{k}}</dt><dd>{{v}}</dd></div>{{/lead.items}}</dl>
-  </section>
-
-  <section class="wrap block" id="expertise">
-    <div class="intro"><h2>{{skills.title}}</h2></div>
-    <dl class="skills">
-      {{#skills.items}}<div><dt>{{use}}</dt><dd><p>{{list}}</p><p class="muted">{{how}}</p></dd></div>
-      {{/skills.items}}
-    </dl>
-  </section>
-
-  <section class="wrap block" id="profils">
-    <div class="intro"><h2>{{roles.title}}</h2><p>{{roles.intro}}</p></div>
-    <div class="roles">
-      {{#roles.items}}<article>
-        <h3>{{role}}</h3>
-        <p>{{text}}</p>
-        <ul>{{#proofs}}<li>{{.}}</li>{{/proofs}}</ul>
-        <a href="{{href}}">{{link}}</a>
-      </article>
-      {{/roles.items}}
+      </div>
     </div>
   </section>
 
   <section class="wrap block" id="parcours">
     <div class="intro"><h2>{{path.title}}</h2></div>
-    {{#path.main}}<article class="row target" id="{{id}}">
-      <div><h3>{{role}}</h3><p class="muted">{{org}}<br>{{date}}</p></div>
-      <div><p>{{text}}</p><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul><a class="back" href="#questions">{{ui.back}}</a></div>
-    </article>
-    {{/path.main}}
-    <h3 class="earlier-title">{{path.earlier_title}}</h3>
-    <ol class="earlier">
-      {{#path.earlier}}<li>
-        <p class="muted">{{date}}</p>
-        <div><h4>{{role}}</h4><p class="muted">{{org}}</p><p>{{text}}</p></div>
+    <ol class="timeline">
+      {{#path.main}}<li class="target" id="{{id}}">
+        <p class="when">{{date}}</p>
+        <div><h3>{{role}}</h3><p class="muted">{{org}}</p><p>{{text}}</p><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul><a class="back" href="#questions">{{ui.back}}</a></div>
+      </li>
+      {{/path.main}}{{#path.earlier}}<li class="past">
+        <p class="when">{{date}}</p>
+        <div><h3>{{role}}</h3><p class="muted">{{org}}</p><p>{{text}}</p></div>
       </li>
       {{/path.earlier}}
     </ol>
@@ -127,6 +111,19 @@
       <ul>{{#edu.langs}}<li>{{.}}</li>{{/edu.langs}}</ul>
     </div>
   </section>
+  <section class="wrap block" id="profils">
+    <div class="intro"><h2>{{roles.title}}</h2><p>{{roles.intro}}</p></div>
+    <div class="roles">
+      {{#roles.items}}<article>
+        <h3>{{role}}</h3>
+        <p>{{text}}</p>
+        <ul>{{#proofs}}<li>{{.}}</li>{{/proofs}}</ul>
+        <a href="{{href}}">{{link}}</a>
+      </article>
+      {{/roles.items}}
+    </div>
+  </section>
+
 </main>
 {{>footer}}
 </body>

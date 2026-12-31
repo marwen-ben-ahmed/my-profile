@@ -1,13 +1,16 @@
-<footer id="contact">
+<footer class="deep" id="contact">
   <div class="wrap foot">
     <div>
       <h2>{{contact.title}}</h2>
-      <p>{{contact.text}}</p>
+      <p class="lead">{{contact.text}}</p>
+      <p class="actions">
+        <a class="button" href="mailto:{{site.email}}">{{ui.contact}}</a>
+        <a class="button second" href="{{cv_href}}" download>{{ui.cv}}</a>
+      </p>
     </div>
     <p class="foot-links">
       <a href="mailto:{{site.email}}">{{site.email}}</a>
       {{#site.links}}<a href="{{href}}">{{label}}</a>{{/site.links}}
-      <a href="{{cv_href}}" download>{{ui.cv}}</a>
       <a href="#haut">{{contact.top}}</a>
     </p>
   </div>

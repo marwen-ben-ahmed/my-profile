@@ -143,41 +143,56 @@
   },
   "skills": {
     "title": "Expertise technique, par domaine",
-    "items": [
+    "groups": [
       {
-        "use": "Ingénierie IA",
-        "list": "LLM, RAG, IA agentique, systèmes multi-agents, VLM, OCR, NLP",
-        "how": "Extraire, vérifier et générer des contenus métier, avec un lien vers les sources."
+        "title": "IA générative",
+        "items": [
+          {
+            "use": "Ingénierie IA",
+            "list": "LLM, RAG, IA agentique, systèmes multi-agents, VLM, OCR, NLP",
+            "how": "Extraire, vérifier et générer des contenus métier, avec un lien vers les sources."
+          },
+          {
+            "use": "Frameworks IA",
+            "list": "Azure OpenAI (GPT-4o), LangChain, LangGraph, LangFlow, PyTorch, Hugging Face, n8n",
+            "how": "LangFlow pour les agents financiers et les plateformes multi-agents, n8n pour automatiser les processus métier."
+          }
+        ]
       },
       {
-        "use": "Frameworks IA",
-        "list": "Azure OpenAI (GPT-4o), LangChain, LangGraph, LangFlow, PyTorch, Hugging Face, n8n",
-        "how": "LangFlow pour les agents financiers et les plateformes multi-agents, n8n pour automatiser les processus métier."
+        "title": "Mise en production",
+        "items": [
+          {
+            "use": "Service des modèles",
+            "list": "vLLM, Ollama, FastAPI",
+            "how": "FastAPI pour intégrer l’IA aux applications. vLLM et Ollama pour servir Qwen, LLaMA et GPT-OSS, en POC."
+          },
+          {
+            "use": "Infrastructure",
+            "list": "Docker, Azure, déploiement sur GPU, Kubernetes (formation)",
+            "how": "Industrialiser dans le cloud ou sur site, avec CI/CD."
+          },
+          {
+            "use": "Observabilité",
+            "list": "Kibana, Elasticsearch, Zipkin, Langfuse (en test)",
+            "how": "Suivi des performances et traçage distribué d’applications web avec Kibana, Elasticsearch et Zipkin."
+          }
+        ]
       },
       {
-        "use": "Service des modèles",
-        "list": "vLLM, Ollama, FastAPI",
-        "how": "FastAPI pour intégrer l’IA aux applications. vLLM et Ollama pour servir Qwen, LLaMA et GPT-OSS, en POC."
-      },
-      {
-        "use": "Infrastructure",
-        "list": "Docker, Azure, déploiement sur GPU, Kubernetes (formation)",
-        "how": "Industrialiser dans le cloud ou sur site, avec CI/CD."
-      },
-      {
-        "use": "Observabilité",
-        "list": "Kibana, Elasticsearch, Zipkin, Langfuse (en test)",
-        "how": "Suivi des performances et traçage distribué d’applications web avec Kibana, Elasticsearch et Zipkin."
-      },
-      {
-        "use": "Ingénierie d’entreprise",
-        "list": "Python, Symfony 4 à 7, Angular 8 à 19, API Platform, Keycloak, Kong, Envoy, CI/CD",
-        "how": "Moderniser une application, centraliser les identités et contrôler les échanges réseau."
-      },
-      {
-        "use": "Web et données",
-        "list": "PHP, TypeScript, Node.js, NativeScript, MySQL, MongoDB, Redis, Firebase, Qdrant",
-        "how": "Construire l’application complète autour du modèle, sur le web et sur mobile."
+        "title": "Ingénierie logicielle",
+        "items": [
+          {
+            "use": "Ingénierie d’entreprise",
+            "list": "Python, Symfony 4 à 7, Angular 8 à 19, API Platform, Keycloak, Kong, Envoy, CI/CD",
+            "how": "Moderniser une application, centraliser les identités et contrôler les échanges réseau."
+          },
+          {
+            "use": "Web et données",
+            "list": "PHP, TypeScript, Node.js, NativeScript, MySQL, MongoDB, Redis, Firebase, Qdrant",
+            "how": "Construire l’application complète autour du modèle, sur le web et sur mobile."
+          }
+        ]
       }
     ]
   },
@@ -186,7 +201,7 @@
     "certs": [
       "AWS Certified Machine Learning Engineer – Associate",
       "NVIDIA : Fundamentals of Deep Learning",
-      "Professional Scrum Master I (PSM I)",
+      "Professional Scrum Master I (PSM I)",
       "Responsible AI with GitHub Copilot",
       "Préparer votre carrière dans l’IA générative, Microsoft et LinkedIn",
       "OWASP Top 10 Web Application Security for Absolute Beginners",
@@ -254,7 +269,7 @@
         "text": "Pour moderniser une application ancienne et guider l’équipe qui la reconstruit.",
         "proofs": [
           "Refonte Symfony 1.4 vers Angular 19 et Symfony 7.3",
-          "Un an et demi comme Tech Lead et Scrum Master, certifié PSM I"
+          "Un an et demi comme Tech Lead et Scrum Master, certifié PSM I"
         ],
         "link": "Voir la modernisation",
         "href": "#leadership"
@@ -270,7 +285,11 @@
     "question": "A-t-il déjà mis de l’IA générative en production ?",
     "answer": "Oui, deux systèmes.",
     "source": "CV, page 1",
-    "caption": "Le principe de mes RAG, appliqué à mon CV : la réponse désigne la ligne qui la prouve."
+    "caption": "Le principe de mes RAG, appliqué à mon CV : la réponse désigne la ligne qui la prouve.",
+    "k1": "Question",
+    "k2": "Passage trouvé",
+    "k3": "Réponse",
+    "where": "CV, page 1, Profil"
   },
   "facts": [
     {
@@ -341,7 +360,11 @@
         "k": "Parties prenantes",
         "v": "Recueil des besoins, indicateurs, comités de pilotage et démonstrations au client."
       }
-    ]
+    ],
+    "old_k": "Application historique",
+    "overlap": "Les deux en service",
+    "new_k": "Nouvelle application",
+    "bar_note": "Frise de principe : les durées ne sont pas à l’échelle."
   },
   "case": {
     "home": "Études de cas",
@@ -366,6 +389,110 @@
     "cta": "Un sujet proche du vôtre ?",
     "state_k": "État",
     "team_k": "Équipe",
-    "team_v": "2 à 3 personnes"
+    "team_v": "2 à 3 personnes",
+    "overview": "Vue d’ensemble"
+  },
+  "fig": {
+    "rag": {
+      "nodes": [
+        {
+          "k": "Documents",
+          "v": "Titre, page, emplacement"
+        },
+        {
+          "k": "Passages",
+          "v": "Découpés par titres et sections"
+        },
+        {
+          "k": "Qdrant",
+          "v": "Recherche vectorielle et filtres"
+        },
+        {
+          "k": "LLM",
+          "v": "Rédige à partir des passages"
+        },
+        {
+          "k": "Réponse",
+          "v": "Affichée avec sa source"
+        }
+      ],
+      "note": "La référence suit chaque passage, du document jusqu’à la réponse."
+    },
+    "finance": {
+      "inputs": [
+        "Tableaux de chiffres",
+        "Documents écrits"
+      ],
+      "calc": {
+        "k": "Code Python",
+        "v": "Calcule les indicateurs"
+      },
+      "group": "LangFlow",
+      "agents": [
+        {
+          "k": "Agent d’analyse",
+          "v": "Compare, repère les anomalies"
+        },
+        {
+          "k": "Agent de rapport",
+          "v": "Consolide et rédige"
+        }
+      ],
+      "out": {
+        "k": "Livrable",
+        "v": "Synthèse ou rapport"
+      },
+      "note": "Aucun calcul financier n’est confié au LLM. Les documents écrits servent à l’agent d’analyse."
+    },
+    "ocr": {
+      "doc": "Formulaire scanné",
+      "line1": "N° de dossier : 2048",
+      "line_ar": "رقم الملف: 2048",
+      "line2": "Date : 12/03/2024",
+      "mid": "Deux lectures comparées",
+      "mid_v": "OCR, Qwen-VL, GPT-4o",
+      "rules": "Puis règles métier",
+      "out": "Champs extraits",
+      "rows": [
+        {
+          "k": "Numéro de dossier",
+          "v": "2048",
+          "s": "Lectures identiques",
+          "ok": true
+        },
+        {
+          "k": "Date",
+          "v": "12/03/2024",
+          "s": "Lectures différentes, à vérifier",
+          "ok": false
+        }
+      ],
+      "note": "Exemple fictif d’entrée et de sortie."
+    },
+    "modeles": {
+      "req": {
+        "k": "Demande",
+        "v": "Par l’API du serveur"
+      },
+      "group": "VM GPU Azure",
+      "s_k": "Serveurs de modèles",
+      "servers": [
+        "vLLM",
+        "Ollama"
+      ],
+      "m_k": "Modèles testés",
+      "models": [
+        "Qwen",
+        "LLaMA",
+        "GPT-OSS"
+      ],
+      "meas_k": "Mesuré pendant les tests",
+      "meas": [
+        "Temps de réponse",
+        "Tokens par seconde",
+        "Requêtes simultanées"
+      ],
+      "note": "POC et tests internes, pas une infrastructure de production."
+    }
   }
 }

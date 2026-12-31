@@ -83,6 +83,7 @@ def studies(lang):
     items = load(f"etudes.{lang}.json")
     for c in items:
         c.update({f"has_{k}": bool(v) for k, v in list(c.items()) if isinstance(v, list)})
+        c[f"is_{c['id']}"] = True  # choisit le schéma : src/partials/schemas.html
     return items
 
 

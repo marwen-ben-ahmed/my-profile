@@ -119,7 +119,8 @@
       "CI/CD"
     ],
     "state": "En production",
-    "flow_note": "Schéma de principe, avec mon CV comme document. Aucun élément ne provient d’un client."
+    "flow_note": "Schéma de principe, avec mon CV comme document. Aucun élément ne provient d’un client.",
+    "kind": "prod"
   },
   {
     "id": "finance",
@@ -231,7 +232,8 @@
       "Python"
     ],
     "state": "En production",
-    "flow_note": "Schéma de principe et données fictives. Aucun élément ne provient d’un client."
+    "flow_note": "Schéma de principe et données fictives. Aucun élément ne provient d’un client.",
+    "kind": "prod"
   },
   {
     "id": "ocr",
@@ -262,17 +264,17 @@
       {
         "step": "Lecture",
         "does": "Un moteur OCR et des modèles vision-langage lisent le contenu dans les deux langues.",
-        "sample": "N° de contrat : 2048\nرقم العقد: 2048"
+        "sample": "N° de dossier : 2048\nرقم الملف: 2048"
       },
       {
         "step": "Structure",
         "does": "Le texte lu est rangé dans des champs définis à l’avance.",
-        "sample": "numero_contrat : 2048\ndate_signature : 12/03/2024"
+        "sample": "numero_dossier : 2048\ndate_signature : 12/03/2024"
       },
       {
         "step": "Contrôles",
         "does": "Deux lectures sont comparées, puis les règles métier vérifient la cohérence.",
-        "sample": "numero_contrat : lectures identiques\ndate_signature : lectures différentes, à vérifier"
+        "sample": "numero_dossier : lectures identiques\ndate_signature : lectures différentes, à vérifier"
       },
       {
         "step": "Utilisation",
@@ -336,7 +338,8 @@
       "Extraction structurée"
     ],
     "state": "En développement",
-    "flow_note": "Schéma de principe et données fictives. Aucun élément ne provient d’un client."
+    "flow_note": "Schéma de principe et données fictives. Aucun élément ne provient d’un client.",
+    "kind": "dev"
   },
   {
     "id": "modeles",
@@ -434,6 +437,7 @@
       "Azure"
     ],
     "state": "POC et tests internes",
-    "flow_note": "Schéma de principe et données fictives. Aucun élément ne provient d’un client."
+    "flow_note": "Schéma de principe et données fictives. Aucun élément ne provient d’un client.",
+    "kind": "poc"
   }
 ]

@@ -143,41 +143,56 @@
   },
   "skills": {
     "title": "Technical expertise, by domain",
-    "items": [
+    "groups": [
       {
-        "use": "AI engineering",
-        "list": "LLMs, RAG, agentic AI, multi-agent systems, VLM, OCR, NLP",
-        "how": "Extract, check and generate business content, with a link back to the sources."
+        "title": "Generative AI",
+        "items": [
+          {
+            "use": "AI engineering",
+            "list": "LLMs, RAG, agentic AI, multi-agent systems, VLM, OCR, NLP",
+            "how": "Extract, check and generate business content, with a link back to the sources."
+          },
+          {
+            "use": "AI frameworks",
+            "list": "Azure OpenAI (GPT-4o), LangChain, LangGraph, LangFlow, PyTorch, Hugging Face, n8n",
+            "how": "LangFlow for the financial agents and multi-agent platforms, n8n to automate business processes."
+          }
+        ]
       },
       {
-        "use": "AI frameworks",
-        "list": "Azure OpenAI (GPT-4o), LangChain, LangGraph, LangFlow, PyTorch, Hugging Face, n8n",
-        "how": "LangFlow for the financial agents and multi-agent platforms, n8n to automate business processes."
+        "title": "Going to production",
+        "items": [
+          {
+            "use": "Model serving",
+            "list": "vLLM, Ollama, FastAPI",
+            "how": "FastAPI to integrate AI into applications. vLLM and Ollama to serve Qwen, LLaMA and GPT-OSS, as a proof of concept."
+          },
+          {
+            "use": "Infrastructure",
+            "list": "Docker, Azure, GPU deployment, Kubernetes (training)",
+            "how": "Productionise in the cloud or on-premise, with CI/CD."
+          },
+          {
+            "use": "Observability",
+            "list": "Kibana, Elasticsearch, Zipkin, Langfuse (in testing)",
+            "how": "Performance monitoring and distributed tracing of web applications with Kibana, Elasticsearch and Zipkin."
+          }
+        ]
       },
       {
-        "use": "Model serving",
-        "list": "vLLM, Ollama, FastAPI",
-        "how": "FastAPI to integrate AI into applications. vLLM and Ollama to serve Qwen, LLaMA and GPT-OSS, as a proof of concept."
-      },
-      {
-        "use": "Infrastructure",
-        "list": "Docker, Azure, GPU deployment, Kubernetes (training)",
-        "how": "Productionise in the cloud or on-premise, with CI/CD."
-      },
-      {
-        "use": "Observability",
-        "list": "Kibana, Elasticsearch, Zipkin, Langfuse (in testing)",
-        "how": "Performance monitoring and distributed tracing of web applications with Kibana, Elasticsearch and Zipkin."
-      },
-      {
-        "use": "Enterprise engineering",
-        "list": "Python, Symfony 4 to 7, Angular 8 to 19, API Platform, Keycloak, Kong, Envoy, CI/CD",
-        "how": "Modernise an application, centralise identities and control network traffic."
-      },
-      {
-        "use": "Web and data",
-        "list": "PHP, TypeScript, Node.js, NativeScript, MySQL, MongoDB, Redis, Firebase, Qdrant",
-        "how": "Build the complete application around the model, on web and mobile."
+        "title": "Software engineering",
+        "items": [
+          {
+            "use": "Enterprise engineering",
+            "list": "Python, Symfony 4 to 7, Angular 8 to 19, API Platform, Keycloak, Kong, Envoy, CI/CD",
+            "how": "Modernise an application, centralise identities and control network traffic."
+          },
+          {
+            "use": "Web and data",
+            "list": "PHP, TypeScript, Node.js, NativeScript, MySQL, MongoDB, Redis, Firebase, Qdrant",
+            "how": "Build the complete application around the model, on web and mobile."
+          }
+        ]
       }
     ]
   },
@@ -186,7 +201,7 @@
     "certs": [
       "AWS Certified Machine Learning Engineer – Associate",
       "NVIDIA: Fundamentals of Deep Learning",
-      "Professional Scrum Master I (PSM I)",
+      "Professional Scrum Master I (PSM I)",
       "Responsible AI with GitHub Copilot",
       "Career Essentials in Generative AI, Microsoft and LinkedIn",
       "OWASP Top 10 Web Application Security for Absolute Beginners",
@@ -254,7 +269,7 @@
         "text": "To modernise an ageing application and guide the team rebuilding it.",
         "proofs": [
           "Rebuild from Symfony 1.4 to Angular 19 and Symfony 7.3",
-          "A year and a half as Tech Lead and Scrum Master, PSM I certified"
+          "A year and a half as Tech Lead and Scrum Master, PSM I certified"
         ],
         "link": "See the modernisation",
         "href": "#leadership"
@@ -270,7 +285,11 @@
     "question": "Has he taken generative AI to production?",
     "answer": "Yes, two systems.",
     "source": "CV, page 1",
-    "caption": "How my RAG systems work, applied to my CV: the answer points to the line that proves it."
+    "caption": "How my RAG systems work, applied to my CV: the answer points to the line that proves it.",
+    "k1": "Question",
+    "k2": "Passage found",
+    "k3": "Answer",
+    "where": "CV, page 1, Profile"
   },
   "facts": [
     {
@@ -341,7 +360,11 @@
         "k": "Stakeholders",
         "v": "Requirements, KPIs, steering committees and client demonstrations."
       }
-    ]
+    ],
+    "old_k": "Legacy application",
+    "overlap": "Both running",
+    "new_k": "New application",
+    "bar_note": "Schematic timeline: durations are not to scale."
   },
   "case": {
     "home": "Case studies",
@@ -366,6 +389,110 @@
     "cta": "Working on something similar?",
     "state_k": "Status",
     "team_k": "Team",
-    "team_v": "2 to 3 people"
+    "team_v": "2 to 3 people",
+    "overview": "Overview"
+  },
+  "fig": {
+    "rag": {
+      "nodes": [
+        {
+          "k": "Documents",
+          "v": "Title, page, location"
+        },
+        {
+          "k": "Passages",
+          "v": "Split by headings and sections"
+        },
+        {
+          "k": "Qdrant",
+          "v": "Vector search and filters"
+        },
+        {
+          "k": "LLM",
+          "v": "Writes from the passages"
+        },
+        {
+          "k": "Answer",
+          "v": "Shown with its source"
+        }
+      ],
+      "note": "The reference travels with each passage, from document to answer."
+    },
+    "finance": {
+      "inputs": [
+        "Tables of figures",
+        "Written documents"
+      ],
+      "calc": {
+        "k": "Python code",
+        "v": "Computes the indicators"
+      },
+      "group": "LangFlow",
+      "agents": [
+        {
+          "k": "Analysis agent",
+          "v": "Compares, spots anomalies"
+        },
+        {
+          "k": "Report agent",
+          "v": "Consolidates and writes"
+        }
+      ],
+      "out": {
+        "k": "Deliverable",
+        "v": "Summary or report"
+      },
+      "note": "No financial calculation is left to the LLM. The written documents are used by the analysis agent."
+    },
+    "ocr": {
+      "doc": "Scanned form",
+      "line1": "N° de dossier : 2048",
+      "line_ar": "رقم الملف: 2048",
+      "line2": "Date : 12/03/2024",
+      "mid": "Two readings compared",
+      "mid_v": "OCR, Qwen-VL, GPT-4o",
+      "rules": "Then business rules",
+      "out": "Extracted fields",
+      "rows": [
+        {
+          "k": "File number",
+          "v": "2048",
+          "s": "Readings match",
+          "ok": true
+        },
+        {
+          "k": "Date",
+          "v": "12/03/2024",
+          "s": "Readings differ, to review",
+          "ok": false
+        }
+      ],
+      "note": "Fictional example of input and output."
+    },
+    "modeles": {
+      "req": {
+        "k": "Request",
+        "v": "Through the server API"
+      },
+      "group": "Azure GPU VM",
+      "s_k": "Model servers",
+      "servers": [
+        "vLLM",
+        "Ollama"
+      ],
+      "m_k": "Models tested",
+      "models": [
+        "Qwen",
+        "LLaMA",
+        "GPT-OSS"
+      ],
+      "meas_k": "Measured during testing",
+      "meas": [
+        "Response time",
+        "Tokens per second",
+        "Concurrent requests"
+      ],
+      "note": "Proof of concept and internal tests, not production infrastructure."
+    }
   }
 }

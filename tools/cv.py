@@ -15,7 +15,7 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
-INK, ACCENT, MUTED = RGBColor(0x1B, 0x2B, 0x31), RGBColor(0x0F, 0x5E, 0x6B), RGBColor(0x4C, 0x5F, 0x66)
+INK, ACCENT, MUTED = RGBColor(0x14, 0x24, 0x3D), RGBColor(0x1D, 0x4F, 0xB8), RGBColor(0x4B, 0x5D, 0x77)
 FONT, WIDTH = "Calibri", Mm(174)
 
 
@@ -60,7 +60,7 @@ def build(cv, site, lang, out, tel=""):
     h1 = style(d, "Heading 1", 13, ACCENT, True, 9, 4, True)
     border = OxmlElement("w:pBdr")
     b = OxmlElement("w:bottom")
-    for k, v in (("val", "single"), ("sz", "8"), ("space", "2"), ("color", "0F5E6B")):
+    for k, v in (("val", "single"), ("sz", "8"), ("space", "2"), ("color", "1D4FB8")):
         b.set(qn(f"w:{k}"), v)
     border.append(b)
     ppr = h1.element.get_or_add_pPr()

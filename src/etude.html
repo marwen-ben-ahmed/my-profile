@@ -5,20 +5,33 @@
 <body>
 {{>header}}
 <main id="contenu" class="study">
-  <div class="wrap study-head">
-    <p><a class="crumb" href="{{home}}#{{c.id}}">{{case.home}}</a></p>
-    <h1>{{c.title}}</h1>
-    <p class="lead">{{c.lead}}</p>
-    <dl class="meta">
-      <div><dt>{{case.context_k}}</dt><dd>{{case.context_v}}</dd></div>
-      <div><dt>{{case.period_k}}</dt><dd>{{case.period_v}}</dd></div>
-      <div><dt>{{case.state_k}}</dt><dd>{{c.state}}</dd></div>
-      <div><dt>{{case.team_k}}</dt><dd>{{case.team_v}}</dd></div>
-      <div><dt>{{case.tech_k}}</dt><dd><ul class="tags">{{#c.tech}}<li>{{.}}</li>{{/c.tech}}</ul></dd></div>
-    </dl>
+  <div class="deep">
+    <div class="wrap study-head">
+      <p><a class="crumb" href="{{home}}#{{c.id}}">{{case.home}}</a></p>
+      <p class="state {{c.kind}}">{{c.state}}</p>
+      <h1>{{c.title}}</h1>
+      <p class="lead">{{c.lead}}</p>
+      <dl class="meta">
+        <div><dt>{{case.context_k}}</dt><dd>{{case.context_v}}</dd></div>
+        <div><dt>{{case.period_k}}</dt><dd>{{case.period_v}}</dd></div>
+        <div><dt>{{case.team_k}}</dt><dd>{{case.team_v}}</dd></div>
+        <div><dt>{{case.tech_k}}</dt><dd><ul class="inline">{{#c.tech}}<li>{{.}}</li>{{/c.tech}}</ul></dd></div>
+      </dl>
+    </div>
   </div>
 
-  <section class="sheet">
+  <section class="wrap overview">
+    <h2>{{case.overview}}</h2>
+    {{#c}}{{>schemas}}{{/c}}
+  </section>
+
+  <div class="wrap study-body">
+    <section class="row"><h2>{{case.problem}}</h2><p>{{c.problem}}</p></section>
+    <section class="row"><h2>{{case.challenges}}</h2><ul>{{#c.challenges}}<li>{{.}}</li>{{/c.challenges}}</ul></section>
+    <section class="row"><h2>{{case.role}}</h2><ul>{{#c.role}}<li>{{.}}</li>{{/c.role}}</ul></section>
+  </div>
+
+  <section class="band">
     <div class="wrap">
       <div class="intro"><h2>{{case.flow}}</h2><p class="muted">{{c.flow_note}}</p></div>
       <ol class="flow" data-flow>
@@ -29,9 +42,6 @@
   </section>
 
   <div class="wrap study-body">
-    <section class="row"><h2>{{case.problem}}</h2><p>{{c.problem}}</p></section>
-    <section class="row"><h2>{{case.challenges}}</h2><ul>{{#c.challenges}}<li>{{.}}</li>{{/c.challenges}}</ul></section>
-    <section class="row"><h2>{{case.role}}</h2><ul>{{#c.role}}<li>{{.}}</li>{{/c.role}}</ul></section>
     <section class="row">
       <div><h2>{{case.arch}}</h2><p class="muted">{{case.arch_note}}</p></div>
       <ol class="layers">{{#c.layers}}<li><h3>{{name}}</h3><ul>{{#parts}}<li>{{.}}</li>{{/parts}}</ul></li>{{/c.layers}}</ol>

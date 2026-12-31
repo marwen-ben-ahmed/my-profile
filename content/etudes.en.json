@@ -119,7 +119,8 @@
       "CI/CD"
     ],
     "state": "In production",
-    "flow_note": "Schematic view, using my CV as the document. Nothing here comes from a client."
+    "flow_note": "Schematic view, using my CV as the document. Nothing here comes from a client.",
+    "kind": "prod"
   },
   {
     "id": "finance",
@@ -231,7 +232,8 @@
       "Python"
     ],
     "state": "In production",
-    "flow_note": "Schematic view with fictional data. Nothing here comes from a client."
+    "flow_note": "Schematic view with fictional data. Nothing here comes from a client.",
+    "kind": "prod"
   },
   {
     "id": "ocr",
@@ -262,17 +264,17 @@
       {
         "step": "Reading",
         "does": "An OCR engine and vision-language models read the content in both languages.",
-        "sample": "N° de contrat : 2048\nرقم العقد: 2048"
+        "sample": "N° de dossier : 2048\nرقم الملف: 2048"
       },
       {
         "step": "Structure",
         "does": "The text is sorted into predefined fields.",
-        "sample": "contract_number: 2048\nsignature_date: 12/03/2024"
+        "sample": "file_number: 2048\nsignature_date: 12/03/2024"
       },
       {
         "step": "Checks",
         "does": "Two readings are compared, then business rules check consistency.",
-        "sample": "contract_number: readings match\nsignature_date: readings differ, to review"
+        "sample": "file_number: readings match\nsignature_date: readings differ, to review"
       },
       {
         "step": "Use",
@@ -336,7 +338,8 @@
       "Structured extraction"
     ],
     "state": "In development",
-    "flow_note": "Schematic view with fictional data. Nothing here comes from a client."
+    "flow_note": "Schematic view with fictional data. Nothing here comes from a client.",
+    "kind": "dev"
   },
   {
     "id": "modeles",
@@ -434,6 +437,7 @@
       "Azure"
     ],
     "state": "Proof of concept, internal tests",
-    "flow_note": "Schematic view with fictional data. Nothing here comes from a client."
+    "flow_note": "Schematic view with fictional data. Nothing here comes from a client.",
+    "kind": "poc"
   }
 ]

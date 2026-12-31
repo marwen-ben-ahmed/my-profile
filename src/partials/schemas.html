@@ -1,0 +1,28 @@
+{{#is_rag}}<figure class="fig">
+  <ol class="pipe five">{{#fig.rag.nodes}}<li class="node"><strong>{{k}}</strong> <span>{{v}}</span></li>{{/fig.rag.nodes}}</ol>
+  <p class="loop">{{fig.rag.note}}</p>
+</figure>{{/is_rag}}{{#is_finance}}<figure class="fig">
+  <ol class="pipe agents">
+    <li class="stack">{{#fig.finance.inputs}}<span class="node small">{{.}}</span>{{/fig.finance.inputs}}</li>
+    <li class="node key"><strong>{{fig.finance.calc.k}}</strong> <span>{{fig.finance.calc.v}}</span></li>
+    <li class="frame"><p class="frame-name">{{fig.finance.group}}</p><ol class="pipe two">{{#fig.finance.agents}}<li class="node"><strong>{{k}}</strong> <span>{{v}}</span></li>{{/fig.finance.agents}}</ol></li>
+    <li class="node"><strong>{{fig.finance.out.k}}</strong> <span>{{fig.finance.out.v}}</span></li>
+  </ol>
+  <figcaption>{{fig.finance.note}}</figcaption>
+</figure>{{/is_finance}}{{#is_ocr}}<figure class="fig">
+  <ol class="pipe ocr">
+    <li class="paper"><strong>{{fig.ocr.doc}}</strong><p lang="fr">{{fig.ocr.line1}}</p><p lang="ar" dir="rtl">{{fig.ocr.line_ar}}</p><p lang="fr">{{fig.ocr.line2}}</p></li>
+    <li class="node key"><strong>{{fig.ocr.mid}}</strong> <span>{{fig.ocr.mid_v}}</span> <span>{{fig.ocr.rules}}</span></li>
+    <li class="node"><strong>{{fig.ocr.out}}</strong><dl class="fields">{{#fig.ocr.rows}}<div><dt>{{k}}</dt><dd>{{v}} <span class="{{#ok}}ok{{/ok}}{{^ok}}review{{/ok}}">{{s}}</span></dd></div>{{/fig.ocr.rows}}</dl></li>
+  </ol>
+  <figcaption>{{fig.ocr.note}}</figcaption>
+</figure>{{/is_ocr}}{{#is_modeles}}<figure class="fig">
+  <ol class="pipe infra">
+    <li class="node"><strong>{{fig.modeles.req.k}}</strong> <span>{{fig.modeles.req.v}}</span></li>
+    <li class="frame"><p class="frame-name">{{fig.modeles.group}}</p>
+      <p class="tier">{{fig.modeles.s_k}}</p><ul class="cells">{{#fig.modeles.servers}}<li class="node small">{{.}}</li>{{/fig.modeles.servers}}</ul>
+      <p class="tier">{{fig.modeles.m_k}}</p><ul class="cells">{{#fig.modeles.models}}<li class="node small">{{.}}</li>{{/fig.modeles.models}}</ul></li>
+    <li class="node"><strong>{{fig.modeles.meas_k}}</strong><ul>{{#fig.modeles.meas}}<li>{{.}}</li>{{/fig.modeles.meas}}</ul></li>
+  </ol>
+  <figcaption>{{fig.modeles.note}}</figcaption>
+</figure>{{/is_modeles}}

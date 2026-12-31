@@ -8,7 +8,8 @@ Site statique bilingue, publié sur GitHub Pages à chaque envoi sur `main`. Pyt
 | Une étude de cas | `content/etudes.fr.json` et `content/etudes.en.json` |
 | Le CV | `content/cv.fr.json` et `content/cv.en.json`, puis `tools/cv.py` |
 | L'e-mail ou LinkedIn | `content/site.json` |
-| L'apparence | `src/assets/style.css` |
+| L'apparence | `src/assets/style.css` (couleurs et espacements en tête de fichier) |
+| Les schémas des projets | textes dans `fig` de `content/fr.json` et `en.json`, structure dans `src/partials/schemas.html` |
 
 ```bash
 python3 tools/build.py              # construit dist/
