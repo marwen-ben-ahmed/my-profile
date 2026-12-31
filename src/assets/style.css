@@ -277,3 +277,5 @@ body { font-family: "Schibsted Grotesk", "Noto Sans Arabic", system-ui, sans-ser
 
 .state { font-weight: 640; font-size: 1rem; margin-top: -.6rem; }
 @media (min-width: 60rem) { .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.trace-source a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: .25em; }
+.trace mark { padding-inline: 0; }

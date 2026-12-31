@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Marwen Ben Ahmed | Senior AI Engineer, RAG et IA agentique",
+    "title": "Marwen Ben Ahmed | Senior AI Engineer et consultant IA générative",
     "job_title": "Senior AI Engineer",
-    "description": "Senior AI Engineer à Tunis : RAG avec sources et agents financiers en production, OCR arabe-français en développement. 8 ans d’ingénierie logicielle."
+    "description": "Senior AI Engineer et consultant IA générative : RAG et agents en production, OCR arabe-français en développement. Ex-Tech Lead full-stack Angular et Symfony."
   },
   "ui": {
     "skip": "Aller au contenu",
@@ -27,9 +27,9 @@
     "contact": "Contact"
   },
   "hero": {
-    "position": "Senior AI Engineer | IA d’entreprise | RAG | IA agentique | Intelligence documentaire arabe-français",
+    "position": "Senior AI Engineer et consultant IA générative | RAG | IA agentique | Ex-Tech Lead full-stack Angular et Symfony",
     "headline": "Je mets en production des IA qui citent leurs sources, et j’en développe qui lisent l’arabe et le français.",
-    "intro": "Chez Wevioo, à Tunis, j’ai conçu et développé un RAG d’entreprise et des agents d’analyse financière, tous deux en production. J’y apporte huit ans d’ingénierie logicielle, dont un an et demi comme Tech Lead."
+    "intro": "J’ai conçu et développé un RAG d’entreprise et des agents d’analyse financière, tous deux en production. J’y apporte huit ans d’ingénierie logicielle, dont un an et demi comme Tech Lead et Scrum Master."
   },
   "qa": {
     "title": "Vos questions, mes réponses, leurs sources",
@@ -67,7 +67,7 @@
   },
   "projects": {
     "title": "Quatre études de cas en IA d’entreprise",
-    "intro": "Deux projets en production, un en développement et un POC, chez Wevioo. Les descriptions sont anonymisées et les exemples, synthétiques."
+    "intro": "Deux projets en production, un en développement et un POC. Les descriptions sont anonymisées et les exemples, synthétiques."
   },
   "path": {
     "title": "Parcours",
@@ -262,16 +262,15 @@
     ]
   },
   "trace": {
-    "doc": "Contrat de service",
-    "doc_ar": "عقد خدمات",
-    "l1": "Durée : douze mois, renouvelable.",
-    "l2": "Préavis de résiliation : trois mois.",
-    "l2_ar": "مدة الإشعار بالإنهاء: ثلاثة أشهر",
-    "page": "Page 4",
-    "question": "Quel est le préavis de résiliation ?",
-    "answer": "Trois mois.",
-    "source": "Contrat de service, page 4",
-    "caption": "Exemple synthétique : la réponse désigne la ligne du document qui la prouve."
+    "doc": "Mon CV",
+    "l1": "Ingénieur IA senior,",
+    "l2": "concepteur de deux systèmes d’IA générative en production : un RAG d’entreprise à réponses sourcées et une solution agentique d’analyse financière.",
+    "l3": "Certifié AWS Machine Learning Engineer.",
+    "page": "Page 1",
+    "question": "A-t-il déjà mis de l’IA générative en production ?",
+    "answer": "Oui, deux systèmes.",
+    "source": "CV, page 1",
+    "caption": "Le principe de mes RAG, appliqué à mon CV : la réponse désigne la ligne qui la prouve."
   },
   "facts": [
     {
@@ -293,7 +292,7 @@
   ],
   "lead": {
     "title": "Diriger une modernisation, pas seulement la coder",
-    "intro": "Pour un client de Wevioo, j’ai piloté une équipe de 2 à 4 personnes chargée de remplacer une application historique et de moderniser une API, de décembre 2023 à juillet 2025.",
+    "intro": "Pour un client, j’ai piloté une équipe de 2 à 4 personnes chargée de remplacer une application historique et de moderniser une API, de décembre 2023 à juillet 2025.",
     "before": "Avant",
     "after": "Après",
     "before_stack": "Symfony 1.4",
@@ -347,7 +346,7 @@
   "case": {
     "home": "Études de cas",
     "context_k": "Contexte",
-    "context_v": "Wevioo, grands comptes",
+    "context_v": "Grands comptes",
     "period_k": "Période",
     "period_v": "Depuis juillet 2025",
     "tech_k": "Technologies utilisées",

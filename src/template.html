@@ -21,16 +21,15 @@
     </div>
     <figure class="trace">
       <div class="trace-doc">
-        <p class="trace-title"><span lang="fr">{{trace.doc}}</span> <span lang="ar" dir="rtl">{{trace.doc_ar}}</span></p>
-        <p lang="fr">{{trace.l1}}</p>
-        <p lang="fr"><mark>{{trace.l2}}</mark></p>
-        <p lang="ar" dir="rtl"><mark>{{trace.l2_ar}}</mark></p>
+        <p class="trace-title">{{trace.doc}}</p>
+        <p>{{trace.l1}} <mark>{{trace.l2}}</mark></p>
+        <p>{{trace.l3}}</p>
         <p class="muted">{{trace.page}}</p>
       </div>
       <div class="trace-answer">
         <p class="muted">{{trace.question}}</p>
         <p class="trace-reply">{{trace.answer}}</p>
-        <p class="trace-source">{{ui.source}} {{trace.source}}</p>
+        <p class="trace-source"><a href="{{cv_href}}" download>{{ui.source}} {{trace.source}}</a></p>
       </div>
       <figcaption>{{trace.caption}}</figcaption>
     </figure>

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Marwen Ben Ahmed | Senior AI Engineer, RAG and Agentic AI",
+    "title": "Marwen Ben Ahmed | Senior AI Engineer and GenAI Consultant",
     "job_title": "Senior AI Engineer",
-    "description": "Senior AI Engineer in Tunis: RAG with sources and financial agents in production, Arabic/French OCR in development. 8 years of software engineering."
+    "description": "Senior AI Engineer and GenAI consultant: RAG and agents in production, Arabic/French OCR in development. Former full-stack Tech Lead, Angular and Symfony."
   },
   "ui": {
     "skip": "Skip to content",
@@ -27,9 +27,9 @@
     "contact": "Contact"
   },
   "hero": {
-    "position": "Senior AI Engineer | Enterprise AI | RAG | Agentic AI | Arabic/French Document Intelligence",
+    "position": "Senior AI Engineer and GenAI Consultant | RAG | Agentic AI | Former Full-Stack Tech Lead, Angular and Symfony",
     "headline": "I put AI that cites its sources into production, and I am building AI that reads Arabic and French.",
-    "intro": "At Wevioo, in Tunis, I designed and developed an enterprise RAG and financial analysis agents, both in production. I bring eight years of software engineering, including a year and a half as Tech Lead."
+    "intro": "I designed and developed an enterprise RAG and financial analysis agents, both in production. I bring eight years of software engineering, including a year and a half as Tech Lead and Scrum Master."
   },
   "qa": {
     "title": "Your questions, my answers, their sources",
@@ -67,7 +67,7 @@
   },
   "projects": {
     "title": "Four enterprise AI case studies",
-    "intro": "Two projects in production, one in development and one proof of concept, at Wevioo. Descriptions are anonymised and examples are synthetic."
+    "intro": "Two projects in production, one in development and one proof of concept. Descriptions are anonymised and examples are synthetic."
   },
   "path": {
     "title": "Experience",
@@ -262,16 +262,15 @@
     ]
   },
   "trace": {
-    "doc": "Contrat de service",
-    "doc_ar": "عقد خدمات",
-    "l1": "Durée : douze mois, renouvelable.",
-    "l2": "Préavis de résiliation : trois mois.",
-    "l2_ar": "مدة الإشعار بالإنهاء: ثلاثة أشهر",
-    "page": "Page 4",
-    "question": "What is the notice period?",
-    "answer": "Three months.",
-    "source": "Service contract, page 4",
-    "caption": "Synthetic example: the answer points to the line of the document that proves it."
+    "doc": "My CV",
+    "l1": "Senior AI Engineer who",
+    "l2": "designed two generative AI systems now in production: an enterprise RAG with sourced answers and an agentic financial analysis solution.",
+    "l3": "AWS Certified Machine Learning Engineer.",
+    "page": "Page 1",
+    "question": "Has he taken generative AI to production?",
+    "answer": "Yes, two systems.",
+    "source": "CV, page 1",
+    "caption": "How my RAG systems work, applied to my CV: the answer points to the line that proves it."
   },
   "facts": [
     {
@@ -293,7 +292,7 @@
   ],
   "lead": {
     "title": "Leading a modernisation, not just coding it",
-    "intro": "For a Wevioo client, I led a team of 2 to 4 people replacing a legacy application and modernising an API, from December 2023 to July 2025.",
+    "intro": "For a client, I led a team of 2 to 4 people replacing a legacy application and modernising an API, from December 2023 to July 2025.",
     "before": "Before",
     "after": "After",
     "before_stack": "Symfony 1.4",
@@ -347,7 +346,7 @@
   "case": {
     "home": "Case studies",
     "context_k": "Context",
-    "context_v": "Wevioo, large organisations",
+    "context_v": "Large organisations",
     "period_k": "Period",
     "period_v": "Since July 2025",
     "tech_k": "Technologies used",
