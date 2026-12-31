@@ -23,27 +23,27 @@
       {
         "step": "Documents",
         "does": "Each document comes in with its identity: title, page, location.",
-        "sample": "document: service contract\npage: 4"
+        "sample": "document: CV\npage: 1"
       },
       {
         "step": "Passages",
         "does": "The text is split by headings and sections. Each passage keeps its page reference.",
-        "sample": "passage: \"Notice period: three months.\"\norigin: service contract, page 4"
+        "sample": "passage: \"designed two generative AI systems now in production\"\norigin: CV, page 1, Profile section"
       },
       {
         "step": "Retrieval",
         "does": "Qdrant finds the passages closest to the question, narrowed by metadata filters.",
-        "sample": "question: \"What is the notice period?\"\nfilter: type = contract\nfound: service contract, page 4"
+        "sample": "question: \"Has he taken generative AI to production?\"\nfilter: section = Profile\nfound: CV, page 1"
       },
       {
         "step": "Answer",
         "does": "The model writes from the passages found.",
-        "sample": "answer: \"Three months.\"\nsource: [1]"
+        "sample": "answer: \"Yes, two systems.\"\nsource: [1]"
       },
       {
         "step": "Checking",
         "does": "The user goes from the answer back to the original passage.",
-        "sample": "[1] service contract, page 4\n\"Notice period: three months.\""
+        "sample": "[1] CV, page 1, Profile section\n\"designed two generative AI systems now in production\""
       }
     ],
     "layers": [
@@ -118,7 +118,8 @@
       "Docker",
       "CI/CD"
     ],
-    "state": "In production"
+    "state": "In production",
+    "flow_note": "Schematic view, using my CV as the document. Nothing here comes from a client."
   },
   {
     "id": "finance",
@@ -229,7 +230,8 @@
       "LangFlow",
       "Python"
     ],
-    "state": "In production"
+    "state": "In production",
+    "flow_note": "Schematic view with fictional data. Nothing here comes from a client."
   },
   {
     "id": "ocr",
@@ -333,7 +335,8 @@
       "OCR",
       "Structured extraction"
     ],
-    "state": "In development"
+    "state": "In development",
+    "flow_note": "Schematic view with fictional data. Nothing here comes from a client."
   },
   {
     "id": "modeles",
@@ -430,6 +433,7 @@
       "GPT-OSS",
       "Azure"
     ],
-    "state": "Proof of concept, internal tests"
+    "state": "Proof of concept, internal tests",
+    "flow_note": "Schematic view with fictional data. Nothing here comes from a client."
   }
 ]

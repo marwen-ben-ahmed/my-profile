@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Marwen Ben Ahmed | Senior AI Engineer et consultant IA générative",
+    "title": "Marwen Ben Ahmed | Senior AI Engineer | Generative AI, RAG & Agentic AI",
     "job_title": "Senior AI Engineer",
-    "description": "Senior AI Engineer et consultant IA générative : RAG et agents en production, OCR arabe-français en développement. Ex-Tech Lead full-stack Angular et Symfony."
+    "description": "Senior AI Engineer : RAG d’entreprise et agents financiers en production, OCR arabe-français en développement. Huit ans d’ingénierie logicielle, ex-Tech Lead."
   },
   "ui": {
     "skip": "Aller au contenu",
@@ -27,7 +27,7 @@
     "contact": "Contact"
   },
   "hero": {
-    "position": "Senior AI Engineer et consultant IA générative | RAG | IA agentique | Ex-Tech Lead full-stack Angular et Symfony",
+    "position": "Senior AI Engineer | Generative AI, RAG & Agentic AI",
     "headline": "Je mets en production des IA qui citent leurs sources, et j’en développe qui lisent l’arabe et le français.",
     "intro": "J’ai conçu et développé un RAG d’entreprise et des agents d’analyse financière, tous deux en production. J’y apporte huit ans d’ingénierie logicielle, dont un an et demi comme Tech Lead et Scrum Master."
   },
@@ -67,7 +67,7 @@
   },
   "projects": {
     "title": "Quatre études de cas en IA d’entreprise",
-    "intro": "Deux projets en production, un en développement et un POC. Les descriptions sont anonymisées et les exemples, synthétiques."
+    "intro": "Deux projets en production, un en développement et un POC. Les descriptions sont anonymisées et aucun exemple ne provient d’un client."
   },
   "path": {
     "title": "Parcours",
@@ -354,7 +354,6 @@
     "challenges": "Les défis techniques",
     "role": "Ce que je fais",
     "flow": "Suivre la donnée, étape par étape",
-    "flow_note": "Schéma de principe et données synthétiques. Aucun élément ne provient d’un client.",
     "sample": "Exemple",
     "arch": "Architecture de la solution",
     "arch_note": "Vue simplifiée et anonymisée.",

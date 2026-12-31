@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Marwen Ben Ahmed | Senior AI Engineer and GenAI Consultant",
+    "title": "Marwen Ben Ahmed | Senior AI Engineer | Generative AI, RAG & Agentic AI",
     "job_title": "Senior AI Engineer",
-    "description": "Senior AI Engineer and GenAI consultant: RAG and agents in production, Arabic/French OCR in development. Former full-stack Tech Lead, Angular and Symfony."
+    "description": "Senior AI Engineer: enterprise RAG and financial agents in production, Arabic/French OCR in development. Eight years of software engineering, former Tech Lead."
   },
   "ui": {
     "skip": "Skip to content",
@@ -27,7 +27,7 @@
     "contact": "Contact"
   },
   "hero": {
-    "position": "Senior AI Engineer and GenAI Consultant | RAG | Agentic AI | Former Full-Stack Tech Lead, Angular and Symfony",
+    "position": "Senior AI Engineer | Generative AI, RAG & Agentic AI",
     "headline": "I put AI that cites its sources into production, and I am building AI that reads Arabic and French.",
     "intro": "I designed and developed an enterprise RAG and financial analysis agents, both in production. I bring eight years of software engineering, including a year and a half as Tech Lead and Scrum Master."
   },
@@ -67,7 +67,7 @@
   },
   "projects": {
     "title": "Four enterprise AI case studies",
-    "intro": "Two projects in production, one in development and one proof of concept. Descriptions are anonymised and examples are synthetic."
+    "intro": "Two projects in production, one in development and one proof of concept. Descriptions are anonymised and no example comes from a client."
   },
   "path": {
     "title": "Experience",
@@ -354,7 +354,6 @@
     "challenges": "The technical challenges",
     "role": "What I do",
     "flow": "Follow the data, step by step",
-    "flow_note": "Schematic view with synthetic data. Nothing here comes from a client.",
     "sample": "Example",
     "arch": "Solution architecture",
     "arch_note": "Simplified, anonymised view.",

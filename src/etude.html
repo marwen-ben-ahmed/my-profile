@@ -20,7 +20,7 @@
 
   <section class="sheet">
     <div class="wrap">
-      <div class="intro"><h2>{{case.flow}}</h2><p class="muted">{{case.flow_note}}</p></div>
+      <div class="intro"><h2>{{case.flow}}</h2><p class="muted">{{c.flow_note}}</p></div>
       <ol class="flow" data-flow>
         {{#c.flow}}<li><h3>{{step}}</h3><p>{{does}}</p><figure><figcaption>{{case.sample}}</figcaption><pre>{{sample}}</pre></figure></li>
         {{/c.flow}}

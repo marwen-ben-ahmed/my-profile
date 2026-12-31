@@ -23,27 +23,27 @@
       {
         "step": "Documents",
         "does": "Chaque document entre avec son identité : titre, page, emplacement.",
-        "sample": "document : contrat de service\npage : 4"
+        "sample": "document : CV\npage : 1"
       },
       {
         "step": "Passages",
         "does": "Le texte est découpé par titres et sections. Chaque passage garde la référence de sa page.",
-        "sample": "passage : « Préavis de résiliation : trois mois. »\norigine : contrat de service, page 4"
+        "sample": "passage : « concepteur de deux systèmes d’IA générative en production »\norigine : CV, page 1, section Profil"
       },
       {
         "step": "Recherche",
         "does": "Qdrant retrouve les passages les plus proches de la question, après un filtre sur les métadonnées.",
-        "sample": "question : « Quel est le préavis ? »\nfiltre : type = contrat\ntrouvé : contrat de service, page 4"
+        "sample": "question : « A-t-il déjà mis de l’IA générative en production ? »\nfiltre : section = Profil\ntrouvé : CV, page 1"
       },
       {
         "step": "Réponse",
         "does": "Le modèle rédige à partir des passages trouvés.",
-        "sample": "réponse : « Trois mois. »\nsource : [1]"
+        "sample": "réponse : « Oui, deux systèmes. »\nsource : [1]"
       },
       {
         "step": "Vérification",
         "does": "L’utilisateur remonte de la réponse au passage d’origine.",
-        "sample": "[1] contrat de service, page 4\n« Préavis de résiliation : trois mois. »"
+        "sample": "[1] CV, page 1, section Profil\n« concepteur de deux systèmes d’IA générative en production »"
       }
     ],
     "layers": [
@@ -118,7 +118,8 @@
       "Docker",
       "CI/CD"
     ],
-    "state": "En production"
+    "state": "En production",
+    "flow_note": "Schéma de principe, avec mon CV comme document. Aucun élément ne provient d’un client."
   },
   {
     "id": "finance",
@@ -229,7 +230,8 @@
       "LangFlow",
       "Python"
     ],
-    "state": "En production"
+    "state": "En production",
+    "flow_note": "Schéma de principe et données fictives. Aucun élément ne provient d’un client."
   },
   {
     "id": "ocr",
@@ -333,7 +335,8 @@
       "OCR",
       "Extraction structurée"
     ],
-    "state": "En développement"
+    "state": "En développement",
+    "flow_note": "Schéma de principe et données fictives. Aucun élément ne provient d’un client."
   },
   {
     "id": "modeles",
@@ -430,6 +433,7 @@
       "GPT-OSS",
       "Azure"
     ],
-    "state": "POC et tests internes"
+    "state": "POC et tests internes",
+    "flow_note": "Schéma de principe et données fictives. Aucun élément ne provient d’un client."
   }
 ]
